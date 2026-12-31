@@ -5,6 +5,10 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Only scan the app, not the Nightwatch HTML report in tests_output
+  optimizeDeps: {
+    entries: ['index.html']
+  },
   plugins: [
     nightwatchPlugin({
       componentType: 'vue'

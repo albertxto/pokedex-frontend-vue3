@@ -17,7 +17,7 @@ const NavigationButton = defineAsyncComponent(() => import('@/components/headers
       </div>
 
       <!-- Right navbar -->
-      <div class="flex items-center bg-white bg-opacity-0">
+      <div class="flex items-center bg-white/0">
         <ul class="flex flex-row gap-3 ml-auto list-none sm:gap-6">
           <!-- Dark mode -->
           <li class="flex items-center">

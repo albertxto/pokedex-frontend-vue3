@@ -50,10 +50,10 @@ const componentClass = computed(() => {
 </script>
 
 <template>
-  <div class="flex rounded-md shadow-sm">
+  <div class="flex rounded-md shadow-xs">
     <select
       v-model="computedValue"
-      class="flex-1 block w-full text-sm capitalize border-gray-300 rounded dark:bg-slate-800 dark:border-gray-400"
+      class="flex-1 block w-full text-sm capitalize border-gray-300 rounded-sm focus:border-blue-600 dark:bg-slate-800 dark:border-gray-400"
       :class="componentClass"
       :disabled="disabled"
       :placeholder="placeholder"

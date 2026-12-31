@@ -25,7 +25,7 @@ const onSubmit = async () => {
   >
     <template #default>
       <div class="sm:flex sm:items-start">
-        <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 mx-auto bg-blue-100 rounded-full sm:mx-0 sm:h-10 sm:w-10">
+        <div class="flex items-center justify-center shrink-0 w-12 h-12 mx-auto bg-blue-100 rounded-full sm:mx-0 sm:h-10 sm:w-10">
           <HeartIcon
             class="w-6 h-6 text-blue-600"
             aria-hidden="true"

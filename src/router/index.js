@@ -99,14 +99,13 @@ const router = createRouter({
 })
 
 // Global before guards
-router.beforeEach(async (to, _from, next) => {
+router.beforeEach((to) => {
   // Check if user is authenticated
   const recordsAuthenticated = to.matched.find((record) => {
     return record.meta?.auth === true || Array.isArray(record.meta?.auth)
   })
   if (recordsAuthenticated && !store.getters['auth/isAuthenticated']) {
-    next({ name: 'login' })
-    return
+    return { name: 'login' }
   }
 
   // Check if user is authorized
@@ -115,18 +114,14 @@ router.beforeEach(async (to, _from, next) => {
       !record.meta.auth.includes(store.getters['auth/currentUserRole'])
   })
   if (recordsAuthorized) {
-    next({ name: 'dashboard' })
-    return
+    return { name: 'dashboard' }
   }
 
   // Check if user is not authenticated
   const recordsNotAuthenticated = to.matched.find((record) => record.meta?.auth === false)
   if (recordsNotAuthenticated && store.getters['auth/isAuthenticated']) {
-    next({ name: 'dashboard' })
-    return
+    return { name: 'dashboard' }
   }
-
-  next()
 })
 
 export default router

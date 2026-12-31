@@ -27,7 +27,7 @@ const toggleDropdown = () => {
     </a>
 
     <div
-      class="absolute right-0 z-50 py-2 text-base list-none bg-white rounded shadow-lg dark:bg-slate-900 min-w-48"
+      class="absolute right-0 z-50 py-2 text-base list-none bg-white rounded-sm shadow-lg dark:bg-slate-900 min-w-48"
       :class="{ block: isShowDropdown, hidden: !isShowDropdown }"
       @click="toggleDropdown"
     >

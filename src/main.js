@@ -1,5 +1,5 @@
 import { createApp, defineAsyncComponent } from 'vue'
-import '@/assets/styles/index.scss'
+import '@/assets/styles/index.css'
 import App from '@/App.vue'
 import router from '@/router'
 import store from '@/store'
