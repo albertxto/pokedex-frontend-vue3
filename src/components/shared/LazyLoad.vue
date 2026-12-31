@@ -15,7 +15,7 @@ onMounted(() => {
     })
   })
 
-  if (intersectRef.value) observer.observe(intersectRef.value)
+  observer.observe(intersectRef.value!)
 })
 </script>
 

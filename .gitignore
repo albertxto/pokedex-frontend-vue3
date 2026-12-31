@@ -6,3 +6,5 @@ dist-ssr
 *.local
 .env
 tests_output
+
+coverage

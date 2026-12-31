@@ -190,10 +190,10 @@ export const usePokemonStore = defineStore('pokemon', {
           detail: getEvolutionDetail(evolve),
           fromId,
           fromImage: getPokemonImageUrlById(fromId),
-          fromName: normalizePokeApiName(chain?.species?.name) || '',
+          fromName: normalizePokeApiName(chain?.species?.name),
           toId,
           toImage: getPokemonImageUrlById(toId),
-          toName: normalizePokeApiName(evolve?.species?.name) || ''
+          toName: normalizePokeApiName(evolve?.species?.name)
         })
 
         // Call recursive function
