@@ -2,7 +2,7 @@ import { storeToRefs } from 'pinia'
 import { useUserStore } from '@/stores/user'
 
 export const useUser = () => {
-  const store = useUserStore()
+  const userStore = useUserStore()
 
   // State
   const {
@@ -18,12 +18,12 @@ export const useUser = () => {
     name: userName,
     password: userPassword,
     role: userRole
-  } = storeToRefs(store)
+  } = storeToRefs(userStore)
 
   // Method
   const addUser = async (payload) => {
     try {
-      const response = await store.addUser(payload)
+      const response = await userStore.addUser(payload)
       if (response?.id) {
         return 'Successfully added user'
       }
@@ -36,7 +36,7 @@ export const useUser = () => {
 
   const changePasswordById = async (payload) => {
     try {
-      const response = await store.changePasswordById(payload)
+      const response = await userStore.changePasswordById(payload)
       if (response?.id) {
         return 'Password changed successfully'
       }
@@ -55,7 +55,7 @@ export const useUser = () => {
 
   const editUser = async (payload) => {
     try {
-      const response = await store.editUser(payload)
+      const response = await userStore.editUser(payload)
       if (response?.id) {
         return 'Successfully updated user'
       }
@@ -69,7 +69,7 @@ export const useUser = () => {
   const deleteUser = async () => {
     if (userId.value) {
       try {
-        await store.deleteUser(userId.value)
+        await userStore.deleteUser(userId.value)
         await getUserList()
         closeModal()
       } catch (error) {
@@ -80,7 +80,7 @@ export const useUser = () => {
 
   const getUserById = async (id = '') => {
     try {
-      await store.getUserById(id)
+      await userStore.getUserById(id)
     } catch (error) {
       console.error(error)
     }
@@ -88,7 +88,7 @@ export const useUser = () => {
 
   const getUserList = async (nextPage = false) => {
     try {
-      await store.getUserList(nextPage)
+      await userStore.getUserList(nextPage)
     } catch (error) {
       console.error(error)
     }
@@ -96,7 +96,7 @@ export const useUser = () => {
 
   const getUserListCount = async () => {
     try {
-      await store.getUserListCount()
+      await userStore.getUserListCount()
     } catch (error) {
       console.error(error)
     }

@@ -4,7 +4,7 @@ import { useFavoritePokemonStore } from '@/stores/favoritePokemon'
 import { validatePokemonRoute } from '@/utils/validation'
 
 export const useFavoritePokemon = () => {
-  const store = useFavoritePokemonStore()
+  const favoritePokemonStore = useFavoritePokemonStore()
   const route = useRoute()
 
   // State
@@ -17,7 +17,7 @@ export const useFavoritePokemon = () => {
     isShowModal,
     list: favoritePokemonList,
     listCount: favoritePokemonListCount
-  } = storeToRefs(store)
+  } = storeToRefs(favoritePokemonStore)
 
   // Method
   const closeModal = () => {
@@ -26,7 +26,7 @@ export const useFavoritePokemon = () => {
 
   const getFavoritePokemonList = async (nextPage = false) => {
     try {
-      await store.getFavoritePokemonList(nextPage)
+      await favoritePokemonStore.getFavoritePokemonList(nextPage)
     } catch (error) {
       console.error(error)
     }
@@ -34,7 +34,7 @@ export const useFavoritePokemon = () => {
 
   const getFavoritePokemonListCount = async () => {
     try {
-      await store.getFavoritePokemonListCount()
+      await favoritePokemonStore.getFavoritePokemonListCount()
     } catch (error) {
       console.error(error)
     }
@@ -43,7 +43,7 @@ export const useFavoritePokemon = () => {
   const getIsFavoritePokemon = async () => {
     if (validatePokemonRoute(route.params.id)) return
     try {
-      await store.getIsFavoritePokemon(route.params.id)
+      await favoritePokemonStore.getIsFavoritePokemon(route.params.id)
     } catch (error) {
       console.error(error)
     }
@@ -56,7 +56,7 @@ export const useFavoritePokemon = () => {
     else pokemonId = route.params.id
 
     try {
-      await store.setIsFavoritePokemon(pokemonId)
+      await favoritePokemonStore.setIsFavoritePokemon(pokemonId)
     } catch (error) {
       console.error(error)
     }

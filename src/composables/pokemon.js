@@ -6,7 +6,7 @@ import { capitalize, pokedexNumberFormat } from '@/utils/stringFormat'
 import { validatePokemonRoute } from '@/utils/validation'
 
 export const usePokemon = () => {
-  const store = usePokemonStore()
+  const pokemonStore = usePokemonStore()
   const route = useRoute()
   const router = useRouter()
 
@@ -30,14 +30,14 @@ export const usePokemon = () => {
     varietiesCount: pokemonVarietiesCount,
     varietyOptions: pokemonVarietyOptions,
     weightText: pokemonWeight
-  } = storeToRefs(store)
+  } = storeToRefs(pokemonStore)
 
   // Computed
   const pokemonId = computed(() => pokedexNumberFormat(route.params.id))
   const pokemonSwiper = computed({
-    get: () => store.swiper,
+    get: () => pokemonStore.swiper,
     set: (value) => {
-      store.setSwiper(value)
+      pokemonStore.setSwiper(value)
     }
   })
 
@@ -61,7 +61,7 @@ export const usePokemon = () => {
 
     // Call get pokemon by id API
     try {
-      await store.getPokemonById(pokemonId)
+      await pokemonStore.getPokemonById(pokemonId)
     } catch (error) {
       console.error(error)
     }
@@ -78,7 +78,7 @@ export const usePokemon = () => {
   const getPokemonEvolutionChain = async () => {
     pokemonIsLoadingEvolution.value = true
     try {
-      await store.getPokemonEvolutionChain()
+      await pokemonStore.getPokemonEvolutionChain()
     } catch (error) {
       console.error(error)
     } finally {
@@ -88,7 +88,7 @@ export const usePokemon = () => {
 
   const getPokemonFormById = async (id = 1) => {
     try {
-      await store.getPokemonFormById(id)
+      await pokemonStore.getPokemonFormById(id)
     } catch (error) {
       console.error(error)
     }

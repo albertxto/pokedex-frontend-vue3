@@ -5,19 +5,19 @@ import { useAuthStore } from '@/stores/auth'
 
 export const useAuth = () => {
   const router = useRouter()
-  const store = useAuthStore()
+  const authStore = useAuthStore()
 
   // Computed
-  const currentUserId = computed(() => store.currentUser.id)
-  const currentUserRole = computed(() => store.currentUser.role)
-  const isAuthenticated = computed(() => store.isAuthenticated)
+  const currentUserId = computed(() => authStore.currentUser.id)
+  const currentUserRole = computed(() => authStore.currentUser.role)
+  const isAuthenticated = computed(() => authStore.isAuthenticated)
 
   // Method
   const isUserRoleAdmin = (role = '') => role === userRolesConfig.admin.value
 
   const login = async (payload) => {
     try {
-      await store.login(payload)
+      await authStore.login(payload)
       router.push({ name: 'dashboard' })
     } catch (error) {
       if (error.response?.data?.message) {
@@ -28,7 +28,7 @@ export const useAuth = () => {
 
   const logout = async () => {
     try {
-      await store.logout()
+      await authStore.logout()
     } catch (error) {
       console.error(error)
     }
@@ -36,7 +36,7 @@ export const useAuth = () => {
 
   const register = async (payload) => {
     try {
-      const response = await store.register(payload)
+      const response = await authStore.register(payload)
       if (response?.user?.id) {
         return 'Successfully register'
       }

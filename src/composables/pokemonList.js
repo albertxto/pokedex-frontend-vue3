@@ -2,7 +2,7 @@ import { storeToRefs } from 'pinia'
 import { usePokemonListStore } from '@/stores/pokemonList'
 
 export const usePokemonList = () => {
-  const store = usePokemonListStore()
+  const pokemonListStore = usePokemonListStore()
 
   // State
   const {
@@ -11,12 +11,12 @@ export const usePokemonList = () => {
     isLoadMore,
     list: pokemonList,
     offset: pokemonListOffset
-  } = storeToRefs(store)
+  } = storeToRefs(pokemonListStore)
 
   // Method
   const getPokemonList = async (nextPage = false) => {
     try {
-      await store.getPokemonList(nextPage)
+      await pokemonListStore.getPokemonList(nextPage)
     } catch (error) {
       console.error(error)
     }

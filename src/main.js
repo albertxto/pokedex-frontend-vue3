@@ -26,15 +26,18 @@ const app = createApp(App)
 // Use pinia, must be installed before any store is used
 app.use(createPinia())
 
+const authStore = useAuthStore()
+const settingStore = useSettingStore()
+
 // Init dark mode
 if ((!localStorage.getItem('darkMode') &&
   window.matchMedia('(prefers-color-scheme: dark)').matches) ||
   localStorage.getItem('darkMode') === 'true') {
-  useSettingStore().toggleDarkMode(true)
+  settingStore.toggleDarkMode(true)
 }
 
 // Init access token and refresh token, the router guards depend on them
-useAuthStore().init()
+authStore.init()
 
 // Use vue router
 app.use(router)

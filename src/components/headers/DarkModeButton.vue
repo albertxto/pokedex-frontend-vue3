@@ -10,12 +10,12 @@ defineProps({
   }
 })
 
-const store = useSettingStore()
+const settingStore = useSettingStore()
 
-const darkMode = computed(() => store.darkMode)
+const darkMode = computed(() => settingStore.darkMode)
 
 const toggleDarkMode = () => {
-  store.toggleDarkMode()
+  settingStore.toggleDarkMode()
 }
 </script>
 

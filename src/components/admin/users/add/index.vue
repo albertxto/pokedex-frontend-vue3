@@ -4,10 +4,10 @@ import { useUserStore } from '@/stores/user'
 
 const AddUser = defineAsyncComponent(() => import('@/components/admin/users/add/AddUser.vue'))
 
-const store = useUserStore()
+const userStore = useUserStore()
 
 onMounted(() => {
-  store.resetForm()
+  userStore.resetForm()
 })
 </script>
 
