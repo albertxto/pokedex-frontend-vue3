@@ -1,9 +1,8 @@
-<script setup>
-defineProps({
-  value: {
-    type: String,
-    default: ''
-  }
+<script setup lang="ts">
+withDefaults(defineProps<{
+  value?: string
+}>(), {
+  value: ''
 })
 </script>
 

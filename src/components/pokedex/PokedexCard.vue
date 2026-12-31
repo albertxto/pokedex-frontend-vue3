@@ -1,31 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { computed, defineAsyncComponent } from 'vue'
 import pokeballImage from '@/assets/images/pokeball.png'
 
 const LazyImage = defineAsyncComponent(() => import('@/components/shared/LazyImage.vue'))
 
-const props = defineProps({
-  image: {
-    type: String,
-    default: null
-  },
-  name: {
-    type: String,
-    default: null
-  },
-  number: {
-    type: String,
-    default: null
-  },
-  pokemonId: {
-    type: Number,
-    default: null
-  },
-  useLazyImage: {
-    type: Boolean,
-    default: false
-  }
-})
+const props = defineProps<{
+  image: string
+  name: string
+  number: string
+  pokemonId: number
+  useLazyImage?: boolean
+}>()
 
 const isShowCard = computed(() => !!props.pokemonId)
 </script>

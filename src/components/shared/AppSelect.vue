@@ -1,37 +1,22 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { colorsRingFocus } from '@/config/colors'
+import type { SelectOption } from '@/types/ui'
 
-const props = defineProps({
-  borderless: {
-    type: Boolean,
-    default: false
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  modelValue: {
-    type: [Number, String],
-    default: null
-  },
-  options: {
-    type: Array,
-    default () {
-      return []
-    }
-  },
-  placeholder: {
-    type: String,
-    default: ''
-  },
-  transparent: {
-    type: Boolean,
-    default: false
-  }
+const props = withDefaults(defineProps<{
+  borderless?: boolean
+  disabled?: boolean
+  modelValue?: number | string | null
+  options?: SelectOption[]
+  placeholder?: string
+  transparent?: boolean
+}>(), {
+  modelValue: null,
+  options: () => ([]),
+  placeholder: ''
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits<{ 'update:modelValue': [value: number | string | null] }>()
 const computedValue = computed({
   get: () => props.modelValue,
   set: (value) => {

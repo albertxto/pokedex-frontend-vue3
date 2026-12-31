@@ -1,22 +1,17 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePokemon } from '@/composables/pokemon'
 import pokeballImage from '@/assets/images/pokeball.png'
 
-const props = defineProps({
-  image: {
-    type: String,
-    default: null
-  },
-  name: {
-    type: String,
-    default: null
-  },
-  pokemonId: {
-    type: Number,
-    default: null
-  }
+const props = withDefaults(defineProps<{
+  image?: string
+  name?: string
+  pokemonId?: number
+}>(), {
+  image: undefined,
+  name: undefined,
+  pokemonId: undefined
 })
 
 const route = useRoute()
@@ -28,13 +23,13 @@ const isShowName = computed(() => !!(props.name && props.pokemonId))
 
 const onChangePokemon = () => {
   // Validate current pokemon
-  if (props.pokemonId === route.params.id) return
+  if (!props.pokemonId || props.pokemonId === Number(route.params.id)) return
 
   // Scroll to top
   window.scrollTo(0, 0)
 
   // Slide image to the clicked pokemon
-  pokemonSwiper.value.slideTo(props.pokemonId - 1)
+  pokemonSwiper.value?.slideTo(props.pokemonId - 1)
 
   // Change url param to get clicked pokemon
   router.replace({ name: 'pokedexInfo', params: { id: props.pokemonId } })

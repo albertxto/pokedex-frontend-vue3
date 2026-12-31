@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { usePokemon } from '@/composables/pokemon'
 
 const { pokemonAbout } = usePokemon()

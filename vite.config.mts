@@ -10,9 +10,7 @@ export default defineConfig({
     entries: ['index.html']
   },
   plugins: [
-    nightwatchPlugin({
-      componentType: 'vue'
-    }),
+    nightwatchPlugin(),
     VitePWA({
       includeAssets: ['favicon.ico', 'robots.txt', 'apple-touch-icon.png'],
       manifest: {

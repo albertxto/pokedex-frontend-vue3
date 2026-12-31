@@ -1,13 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { TrashIcon } from '@heroicons/vue/24/solid'
 import { useFavoritePokemon } from '@/composables/favoritePokemon'
 
-const props = defineProps({
-  pokemonId: {
-    type: Number,
-    default: null
-  }
-})
+const props = defineProps<{
+  pokemonId: number
+}>()
 
 const { favoritePokemonSelected, openModal } = useFavoritePokemon()
 

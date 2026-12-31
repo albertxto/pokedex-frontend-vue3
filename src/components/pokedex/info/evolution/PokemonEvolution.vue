@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, watch } from 'vue'
 import { usePokemon } from '@/composables/pokemon'
 

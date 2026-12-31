@@ -1,24 +1,18 @@
-<script setup>
+<script setup lang="ts">
 import { computed, useSlots } from 'vue'
 import { CheckCircleIcon, ExclamationCircleIcon, XMarkIcon } from '@heroicons/vue/24/solid'
-import { colorsBg, colorsBorders, colorsOutline } from '@/config/colors'
+import { colorsBg, colorsBorders, colorsOutline, type Color } from '@/config/colors'
 
-const props = defineProps({
-  color: {
-    type: String,
-    default: 'white'
-  },
-  icon: {
-    type: String,
-    default: null
-  },
-  outline: {
-    type: Boolean,
-    default: false
-  }
+const props = withDefaults(defineProps<{
+  color?: Color
+  icon?: string | null
+  outline?: boolean
+}>(), {
+  color: 'white',
+  icon: null
 })
 
-const emit = defineEmits(['dismiss'])
+const emit = defineEmits<{ dismiss: [] }>()
 const dismiss = () => {
   emit('dismiss')
 }

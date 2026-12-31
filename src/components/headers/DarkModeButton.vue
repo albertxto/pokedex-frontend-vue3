@@ -1,14 +1,11 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { MoonIcon, SunIcon } from '@heroicons/vue/24/outline'
 import { useSettingStore } from '@/stores/setting'
 
-defineProps({
-  forceWhite: {
-    type: Boolean,
-    default: false
-  }
-})
+defineProps<{
+  forceWhite?: boolean
+}>()
 
 const settingStore = useSettingStore()
 

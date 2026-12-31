@@ -1,24 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 import pokeballImage from '@/assets/images/pokeball.png'
 
-const props = defineProps({
-  color: {
-    type: String,
-    default: 'dark'
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  label: {
-    type: String,
-    default: null
-  },
-  to: {
-    type: [Object, String],
-    default: '#'
-  }
+const props = withDefaults(defineProps<{
+  color?: 'danger' | 'dark' | 'info' | 'primary' | 'success' | 'warning'
+  disabled?: boolean
+  label: string
+  to?: RouteLocationRaw
+}>(), {
+  color: 'dark',
+  to: '#'
 })
 
 const componentClass = computed(() => {

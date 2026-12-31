@@ -1,12 +1,21 @@
 import { defineStore } from 'pinia'
 import { count as pokemonCount, limit as pokemonLimit } from '@/config/pokemon'
 import { pokeApiInstance } from '@/plugins/pokeapi'
+import type { PokemonListItem } from '@/types/pokemon'
 import {
   getIdFromPokeApiUrl, getPokemonImageUrlById, pokedexNumberFormat
 } from '@/utils/stringFormat'
 
+interface PokemonListState {
+  isLoadingButton: boolean
+  isLoadingField: boolean
+  isLoadMore: boolean
+  list: PokemonListItem[]
+  offset: number
+}
+
 export const usePokemonListStore = defineStore('pokemonList', {
-  state: () => ({
+  state: (): PokemonListState => ({
     isLoadingButton: true,
     isLoadingField: true,
     isLoadMore: false,

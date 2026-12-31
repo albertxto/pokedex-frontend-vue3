@@ -1,0 +1,9 @@
+{
+  "extends": "@vue/tsconfig/tsconfig.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo",
+    "lib": ["ESNext", "DOM"],
+    "types": ["node", "nightwatch"]
+  },
+  "include": ["tests/**/*.ts"]
+}

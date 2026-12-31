@@ -1,13 +1,47 @@
-import { markRaw } from 'vue'
+import { markRaw, type Raw } from 'vue'
 import { defineStore } from 'pinia'
+import type { Swiper } from 'swiper'
 import { pokeApiInstance } from '@/plugins/pokeapi'
+import type {
+  EvolutionChainLink, PokemonResponse, PokemonSpeciesResponse
+} from '@/types/pokeapi'
+import type {
+  PokemonEvolution, PokemonGender, PokemonStat, PokemonVariety
+} from '@/types/pokemon'
+import type { SelectOption } from '@/types/ui'
 import { getEvolutionDetail } from '@/utils/evolution'
 import {
   getIdFromPokeApiUrl, getPokemonImageUrlById, normalizePokeApiName
 } from '@/utils/stringFormat'
 
+interface PokemonState {
+  about: string
+  baseExperience: number
+  baseHappiness: number
+  baseStats: PokemonStat[]
+  eggGroups: string[]
+  evolutionChainId: number
+  evolutions: PokemonEvolution[]
+  formSelected: number | null
+  genderRate: number
+  genus: string
+  height: number
+  isLoading: boolean
+  isLoadingEvolution: boolean
+  name: string
+  swiper: Raw<Swiper> | null
+  types: string[]
+  varieties: PokemonVariety[]
+  weight: number
+}
+
+// Game versions whose flavor text is used for the about section
+const ABOUT_VERSIONS = [
+  'scarlet', 'violet', 'legends-arceus', 'sword', 'shield', 'ultra-sun', 'ultra-moon', 'x', 'y'
+]
+
 export const usePokemonStore = defineStore('pokemon', {
-  state: () => ({
+  state: (): PokemonState => ({
     about: '',
     baseExperience: 0,
     baseHappiness: 0,
@@ -29,7 +63,7 @@ export const usePokemonStore = defineStore('pokemon', {
   }),
   getters: {
     eggGroupsText: (state) => state.eggGroups.join(', '),
-    genders: (state) => {
+    genders: (state): PokemonGender[] | 'Genderless' => {
       switch (state.genderRate) {
         case 0:
           return [
@@ -114,14 +148,14 @@ export const usePokemonStore = defineStore('pokemon', {
     },
     heightText: (state) => `${state.height * 10} cm`,
     varietiesCount: (state) => state.varieties.filter((variety) => !variety.isDefault).length,
-    varietyOptions: (state) => state.varieties.map((variety) => ({
+    varietyOptions: (state): SelectOption[] => state.varieties.map((variety) => ({
       label: variety.name,
       value: variety.id
     })),
     weightText: (state) => `${state.weight / 10} kg`
   },
   actions: {
-    async getPokemonById (id) {
+    async getPokemonById (id: number) {
       try {
         const [pokemon, species] = await Promise.all([
           pokeApiInstance.getPokemonByName(id),
@@ -142,11 +176,11 @@ export const usePokemonStore = defineStore('pokemon', {
       this.pushEvolutions(chain)
     },
 
-    async getPokemonFormById (id) {
+    async getPokemonFormById (id: number) {
       this.setPokemon(await pokeApiInstance.getPokemonByName(id))
     },
 
-    pushEvolutions (chain) {
+    pushEvolutions (chain: EvolutionChainLink) {
       const fromId = getIdFromPokeApiUrl(chain?.species?.url)
 
       chain?.evolves_to?.forEach((evolve) => {
@@ -167,7 +201,7 @@ export const usePokemonStore = defineStore('pokemon', {
       })
     },
 
-    setPokemon (payload) {
+    setPokemon (payload: PokemonResponse) {
       // Base experience
       this.baseExperience = payload.base_experience
 
@@ -188,20 +222,11 @@ export const usePokemonStore = defineStore('pokemon', {
       this.types = payload.types.map((pokemonType) => pokemonType.type.name)
     },
 
-    setPokemonSpecies (payload) {
+    setPokemonSpecies (payload: PokemonSpeciesResponse) {
       // About
       this.about = payload.flavor_text_entries.find((flavorText) => (
-        flavorText.language.name === 'en' &&
-          (flavorText.version.name === 'scarlet' ||
-          flavorText.version.name === 'violet' ||
-          flavorText.version.name === 'legends-arceus' ||
-          flavorText.version.name === 'sword' ||
-          flavorText.version.name === 'shield' ||
-          flavorText.version.name === 'ultra-sun' ||
-          flavorText.version.name === 'ultra-moon' ||
-          flavorText.version.name === 'x' ||
-          flavorText.version.name === 'y')
-      )).flavor_text
+        flavorText.language.name === 'en' && ABOUT_VERSIONS.includes(flavorText.version.name)
+      ))?.flavor_text ?? ''
 
       // Base happiness
       this.baseHappiness = payload.base_happiness
@@ -210,13 +235,13 @@ export const usePokemonStore = defineStore('pokemon', {
       this.eggGroups = payload.egg_groups.map((eggGroup) => eggGroup.name)
 
       // Evolution chain ID
-      this.evolutionChainId = Number.parseInt(getIdFromPokeApiUrl(payload.evolution_chain.url))
+      this.evolutionChainId = getIdFromPokeApiUrl(payload.evolution_chain.url)
 
       // Gender
       this.genderRate = payload.gender_rate
 
       // Genus
-      this.genus = payload.genera.find((genera) => genera.language.name === 'en').genus
+      this.genus = payload.genera.find((genera) => genera.language.name === 'en')?.genus ?? ''
 
       // Varieties
       this.varieties = payload.varieties.map((variety) => {
@@ -230,7 +255,7 @@ export const usePokemonStore = defineStore('pokemon', {
       })
     },
 
-    setSwiper (swiper) {
+    setSwiper (swiper: Swiper) {
       // Keep the Swiper instance out of Vue's reactivity system
       this.swiper = markRaw(swiper)
     }

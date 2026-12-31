@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowPathIcon, HeartIcon as HeartIconOutline } from '@heroicons/vue/24/outline'
@@ -7,12 +7,9 @@ import { useFavoritePokemon } from '@/composables/favoritePokemon'
 
 const PokedexFavoriteModal = defineAsyncComponent(() => import('@/components/headers/PokedexFavoriteModal.vue'))
 
-defineProps({
-  forceWhite: {
-    type: Boolean,
-    default: false
-  }
-})
+defineProps<{
+  forceWhite?: boolean
+}>()
 
 const route = useRoute()
 const { getIsFavoritePokemon, isFavorite, isLoadingButton, openModal } = useFavoritePokemon()

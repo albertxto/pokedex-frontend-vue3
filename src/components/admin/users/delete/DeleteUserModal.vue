@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ShieldExclamationIcon } from '@heroicons/vue/24/outline'
 import { useUser } from '@/composables/user'
 

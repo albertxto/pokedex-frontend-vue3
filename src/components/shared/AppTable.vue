@@ -1,11 +1,10 @@
-<script setup>
-defineProps({
-  columns: {
-    type: Array,
-    default () {
-      return []
-    }
-  }
+<script setup lang="ts">
+import type { TableColumn } from '@/types/ui'
+
+withDefaults(defineProps<{
+  columns?: TableColumn[]
+}>(), {
+  columns: () => ([])
 })
 </script>
 

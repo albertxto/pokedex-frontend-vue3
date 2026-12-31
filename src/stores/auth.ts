@@ -1,11 +1,22 @@
 import { defineStore } from 'pinia'
 import endpoints from '@/config/endpoints'
-import { httpClient } from '@/plugins/http'
+import { httpClient, type HttpResponse } from '@/plugins/http'
 import router from '@/router'
+import type {
+  CurrentUser, LoginPayload, LoginResponse, RegisterPayload, RegisterResponse, Tokens
+} from '@/types/api'
 import { parseJwt } from '@/utils/stringFormat'
 
+interface AuthState {
+  accessToken: string
+  currentUser: CurrentUser
+  isLoading: boolean
+  isRetryToken: boolean
+  refreshToken: string
+}
+
 export const useAuthStore = defineStore('auth', {
-  state: () => ({
+  state: (): AuthState => ({
     accessToken: '',
     currentUser: {
       email: '',
@@ -47,16 +58,16 @@ export const useAuthStore = defineStore('auth', {
       router.push({ name: 'login' })
     },
 
-    setCurrentUser ({ email = '', id = '', name = '', role = '' } = {}) {
+    setCurrentUser ({ email = '', id = '', name = '', role = '' }: Partial<CurrentUser> = {}) {
       this.currentUser = { email, id, name, role }
     },
 
-    setCurrentUserFromToken (token) {
+    setCurrentUserFromToken (token: string) {
       const { email, sub, name, role } = parseJwt(token)
       this.setCurrentUser({ email, id: sub, name, role })
     },
 
-    setTokens ({ access, refresh }) {
+    setTokens ({ access, refresh }: Tokens) {
       this.accessToken = access.token
       this.refreshToken = refresh.token
       this.isRetryToken = true
@@ -65,10 +76,10 @@ export const useAuthStore = defineStore('auth', {
       localStorage.setItem('refreshToken', refresh.token)
     },
 
-    async login (payload = { email: '', password: '' }) {
+    async login (payload: LoginPayload): Promise<LoginResponse> {
       this.isLoading = true
       try {
-        const { data } = await httpClient.post(endpoints.AUTH.LOGIN, payload)
+        const { data } = await httpClient.post<LoginResponse>(endpoints.AUTH.LOGIN, payload)
         if (data.tokens && data.user) {
           this.setTokens(data.tokens)
           this.setCurrentUser(data.user)
@@ -79,7 +90,7 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async logout () {
+    async logout (): Promise<HttpResponse> {
       this.isLoading = true
       try {
         return await httpClient.post(endpoints.AUTH.LOGOUT, { refreshToken: this.refreshToken })
@@ -88,17 +99,18 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async refreshAccessToken () {
+    async refreshAccessToken (): Promise<void> {
       const { data } = await httpClient
-        .post(endpoints.AUTH.REFRESH_TOKEN, { refreshToken: this.refreshToken })
+        .post<Tokens>(endpoints.AUTH.REFRESH_TOKEN, { refreshToken: this.refreshToken })
       this.setTokens(data)
       this.setCurrentUserFromToken(data.access.token)
     },
 
-    async register (payload) {
+    async register (payload: RegisterPayload): Promise<RegisterResponse | null> {
       this.isLoading = true
       try {
-        const { data } = await httpClient.post(endpoints.AUTH.REGISTER, payload)
+        const { data } = await httpClient
+          .post<RegisterResponse | null>(endpoints.AUTH.REGISTER, payload)
         return data
       } finally {
         this.isLoading = false

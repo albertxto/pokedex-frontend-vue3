@@ -1,12 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, ref } from 'vue'
+import type { Tab } from '@/types/ui'
 
 const PokemonAbout = defineAsyncComponent(() => import('@/components/pokedex/info/about/index.vue'))
 const PokemonBaseStats = defineAsyncComponent(() => import('@/components/pokedex/info/baseStats/index.vue'))
 const PokemonEvolution = defineAsyncComponent(() => import('@/components/pokedex/info/evolution/index.vue'))
 
 const tab = ref('ABOUT')
-const tabs = [
+const tabs: Tab[] = [
   {
     label: 'About',
     value: 'ABOUT'

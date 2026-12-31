@@ -1,3 +1,5 @@
+import type { JwtPayload } from '@/types/api'
+
 export const capitalize = (text = '') => {
   return text
     .split(' ')
@@ -5,15 +7,15 @@ export const capitalize = (text = '') => {
     .join(' ')
 }
 
-export const getIdFromPokeApiUrl = (url = '') => Number.parseInt(url.split('/')[6]) || null
+export const getIdFromPokeApiUrl = (url = '') => Number.parseInt(url.split('/')[6])
 
-export const getPokemonImageUrlById = (id = '1') => {
-  return `${import.meta.env.VITE_POKEMON_IMAGE_URL}/${id}.png` || null
+export const getPokemonImageUrlById = (id: number | string = '1') => {
+  return `${import.meta.env.VITE_POKEMON_IMAGE_URL}/${id}.png`
 }
 
 export const normalizePokeApiName = (name = '') => name.replaceAll('-', ' ')
 
-export const parseJwt = (token = '') => {
+export const parseJwt = (token = ''): JwtPayload => {
   const base64Url = token.split('.')[1]
   const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/')
   const jsonPayload = decodeURIComponent(window.atob(base64).split('').map((c) => {
@@ -23,7 +25,7 @@ export const parseJwt = (token = '') => {
   return JSON.parse(jsonPayload)
 }
 
-export const pokedexNumberFormat = (id = '1') => {
+export const pokedexNumberFormat = (id: number | string = '1') => {
   return `#${id.toString().padStart(4, '0')}`
 }
 

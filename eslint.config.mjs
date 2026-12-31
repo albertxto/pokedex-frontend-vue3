@@ -1,23 +1,22 @@
-import { neostandard } from 'neostandard'
+import { neostandard, plugins } from 'neostandard'
 import pluginVue from 'eslint-plugin-vue'
 
 export default [
   { ignores: ['dist', 'dev-dist', 'tests_output', 'public'] },
-  ...neostandard({ env: ['browser'] }),
+  ...neostandard({ env: ['browser'], ts: true, files: ['**/*.vue'] }),
   ...pluginVue.configs['flat/recommended'],
   {
+    files: ['**/*.vue'],
     languageOptions: {
-      globals: {
-        // ignore nightwatch globals
-        after: false,
-        before: false,
-        beforeEach: false,
-        describe: false,
-        element: false,
-        expect: false,
-        it: false
-      }
-    },
+      parserOptions: { parser: plugins['typescript-eslint'].parser }
+    }
+  },
+  {
+    // TypeScript already reports undefined variables
+    files: ['**/*.ts', '**/*.mts', '**/*.vue'],
+    rules: { 'no-undef': 'off' }
+  },
+  {
     rules: {
       'no-template-curly-in-string': 'off',
       'vue/multi-word-component-names': 'off'

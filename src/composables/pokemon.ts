@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
+import type { Swiper } from 'swiper'
 import { useRoute, useRouter } from 'vue-router'
 import { usePokemonStore } from '@/stores/pokemon'
 import { capitalize, pokedexNumberFormat } from '@/utils/stringFormat'
@@ -33,10 +34,10 @@ export const usePokemon = () => {
   } = storeToRefs(pokemonStore)
 
   // Computed
-  const pokemonId = computed(() => pokedexNumberFormat(route.params.id))
+  const pokemonId = computed(() => pokedexNumberFormat(String(route.params.id)))
   const pokemonSwiper = computed({
-    get: () => pokemonStore.swiper,
-    set: (value) => {
+    get: (): Swiper | null => pokemonStore.swiper,
+    set: (value: Swiper) => {
       pokemonStore.setSwiper(value)
     }
   })
@@ -51,7 +52,7 @@ export const usePokemon = () => {
     if (!route.params.id) return
 
     // Get pokemon id from route params
-    const pokemonId = Number.parseInt(route.params.id)
+    const pokemonId = Number.parseInt(String(route.params.id))
 
     // Validate pokemon id must between 1 and pokemonCount
     if (validatePokemonRoute(pokemonId)) {
@@ -68,7 +69,7 @@ export const usePokemon = () => {
 
     // Reset pokemon form selected to default
     if (pokemonVarietiesCount.value) {
-      pokemonFormSelected.value = pokemonVarietyOptions.value[0].value
+      pokemonFormSelected.value = Number(pokemonVarietyOptions.value[0].value)
     }
 
     // Set document title

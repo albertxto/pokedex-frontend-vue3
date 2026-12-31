@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePokemon } from '@/composables/pokemon'
@@ -6,6 +6,7 @@ import { count as pokemonCount } from '@/config/pokemon'
 import { getPokemonImageUrlById } from '@/utils/stringFormat'
 
 // Import Swiper Vue.js components
+import type { Swiper as SwiperInstance } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 
 // Import Swiper styles
@@ -25,14 +26,14 @@ const router = useRouter()
 const modules = [Keyboard, Virtual]
 const windowWidth = ref(0)
 const swiperHeight = computed(() => windowWidth.value >= 640 ? 240 : 160)
-const initialSlide = computed(() => route.params.id - 1)
+const initialSlide = computed(() => Number(route.params.id) - 1)
 
 // Set swiper ref
-const setSwiperRef = (swiper) => {
+const setSwiperRef = (swiper: SwiperInstance) => {
   pokemonSwiper.value = swiper
 }
 
-const onSlideChange = (swiper) => {
+const onSlideChange = (swiper: SwiperInstance) => {
   const pokemonId = swiper.activeIndex + 1
 
   // Change url params to get current Pokemon
@@ -40,8 +41,8 @@ const onSlideChange = (swiper) => {
 
   // Wait for the DOM updates to complete and change current pokemon image
   nextTick(() => {
-    const currentPokemonImage = document.getElementById(`pokemon-${pokemonId}`)
-    currentPokemonImage.src = getPokemonImageUrlById(pokemonId)
+    const currentPokemonImage = document.querySelector<HTMLImageElement>(`#pokemon-${pokemonId}`)
+    if (currentPokemonImage) currentPokemonImage.src = getPokemonImageUrlById(pokemonId)
   })
 }
 

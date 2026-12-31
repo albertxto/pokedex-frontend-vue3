@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 
 const LoginForm = defineAsyncComponent(() => import('@/components/auth/login/LoginForm.vue'))

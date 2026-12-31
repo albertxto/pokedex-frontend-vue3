@@ -1,9 +1,8 @@
-<script setup>
-defineProps({
-  type: {
-    type: String,
-    default: 'rounded-sm'
-  }
+<script setup lang="ts">
+withDefaults(defineProps<{
+  type?: string
+}>(), {
+  type: 'rounded-sm'
 })
 </script>
 

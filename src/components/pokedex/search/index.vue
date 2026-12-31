@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { usePokemonSearch } from '@/composables/pokemonSearch'
 import { getPokemonImageUrlById, pokedexNumberFormat } from '@/utils/stringFormat'

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 
 const AppFooter = defineAsyncComponent(() => import('@/components/footer/AppFooter.vue'))

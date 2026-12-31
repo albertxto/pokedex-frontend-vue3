@@ -1,5 +1,7 @@
 import { storeToRefs } from 'pinia'
+import { getServerMessage } from '@/plugins/http'
 import { useUserStore } from '@/stores/user'
+import type { AddUserPayload, ChangePasswordPayload, EditUserPayload } from '@/types/api'
 
 export const useUser = () => {
   const userStore = useUserStore()
@@ -21,29 +23,27 @@ export const useUser = () => {
   } = storeToRefs(userStore)
 
   // Method
-  const addUser = async (payload) => {
+  const addUser = async (payload: AddUserPayload) => {
     try {
       const response = await userStore.addUser(payload)
       if (response?.id) {
         return 'Successfully added user'
       }
     } catch (error) {
-      if (error.response?.data?.message) {
-        throw error.response.data.message
-      }
+      const message = getServerMessage(error)
+      if (message) throw message
     }
   }
 
-  const changePasswordById = async (payload) => {
+  const changePasswordById = async (payload: ChangePasswordPayload) => {
     try {
       const response = await userStore.changePasswordById(payload)
       if (response?.id) {
         return 'Password changed successfully'
       }
     } catch (error) {
-      if (error.response?.data?.message) {
-        throw error.response.data.message
-      }
+      const message = getServerMessage(error)
+      if (message) throw message
     }
   }
 
@@ -53,16 +53,15 @@ export const useUser = () => {
     userEmail.value = ''
   }
 
-  const editUser = async (payload) => {
+  const editUser = async (payload: EditUserPayload) => {
     try {
       const response = await userStore.editUser(payload)
       if (response?.id) {
         return 'Successfully updated user'
       }
     } catch (error) {
-      if (error.response?.data?.message) {
-        throw error.response.data.message
-      }
+      const message = getServerMessage(error)
+      if (message) throw message
     }
   }
 

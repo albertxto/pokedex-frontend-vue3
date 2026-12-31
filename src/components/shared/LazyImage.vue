@@ -1,32 +1,26 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue'
 
-defineProps({
-  alt: {
-    type: String,
-    default: null
-  },
-  src: {
-    type: String,
-    default: null
-  }
-})
+defineProps<{
+  alt: string
+  src: string
+}>()
 
-const imageRef = ref(null)
+const imageRef = ref<HTMLImageElement | null>(null)
 
 onMounted(() => {
-  const imageObserver = new IntersectionObserver((entries, observer) => {
+  const imageObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const image = entry.target
-        image.src = image.dataset.src
+        const image = entry.target as HTMLImageElement
+        image.src = image.dataset.src ?? ''
         image.classList.remove('lazy-image')
         imageObserver.unobserve(image)
       }
     })
   })
 
-  imageObserver.observe(imageRef.value)
+  if (imageRef.value) imageObserver.observe(imageRef.value)
 })
 </script>
 

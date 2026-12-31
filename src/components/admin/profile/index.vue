@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { useAuth } from '@/composables/auth'
 import { useUser } from '@/composables/user'

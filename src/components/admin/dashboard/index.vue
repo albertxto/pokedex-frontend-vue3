@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { CircleStackIcon, HeartIcon, UserGroupIcon } from '@heroicons/vue/24/solid'
 import { useFavoritePokemon } from '@/composables/favoritePokemon'

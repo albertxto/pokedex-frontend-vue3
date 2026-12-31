@@ -75,7 +75,9 @@ export const colorsRingFocus = {
   white: 'focus:ring-indigo-500'
 }
 
-export const getButtonColor = (color, isOutlined, hasHover) => {
+export type Color = keyof typeof colorsBg
+
+export const getButtonColor = (color: Color, isOutlined: boolean, hasHover: boolean) => {
   const base = [
     isOutlined ? colorsText[color] : colorsBg[color],
     colorsBorders[color],

@@ -1,19 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { thousandSeparator } from '@/utils/stringFormat'
 
-defineProps({
-  subtitle: {
-    type: String,
-    default: null
-  },
-  title: {
-    type: Number,
-    default: 0
-  },
-  iconColor: {
-    type: String,
-    default: 'bg-red-500'
-  }
+withDefaults(defineProps<{
+  subtitle: string
+  title?: number
+  iconColor?: string
+}>(), {
+  title: 0,
+  iconColor: 'bg-red-500'
 })
 </script>
 

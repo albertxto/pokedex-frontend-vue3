@@ -1,33 +1,19 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { ArrowPathIcon } from '@heroicons/vue/24/outline'
-import { getButtonColor } from '@/config/colors'
+import { getButtonColor, type Color } from '@/config/colors'
 
-const props = defineProps({
-  color: {
-    type: String,
-    default: 'white'
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  loading: {
-    type: Boolean,
-    default: false
-  },
-  outline: {
-    type: Boolean,
-    default: false
-  },
-  size: {
-    type: String,
-    default: 'md'
-  },
-  type: {
-    type: String,
-    default: 'button'
-  }
+const props = withDefaults(defineProps<{
+  color?: Color
+  disabled?: boolean
+  loading?: boolean
+  outline?: boolean
+  size?: 'md' | 'sm' | 'xs'
+  type?: 'button' | 'reset' | 'submit'
+}>(), {
+  color: 'white',
+  size: 'md',
+  type: 'button'
 })
 
 const isDisabled = computed(() => props.disabled || props.loading)

@@ -1,15 +1,12 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps({
-  label: {
-    type: String,
-    default: ''
-  },
-  size: {
-    type: String,
-    default: 'sm'
-  }
+const props = withDefaults(defineProps<{
+  label?: string
+  size?: 'md' | 'sm'
+}>(), {
+  label: '',
+  size: 'sm'
 })
 
 const componentClass = computed(() => {

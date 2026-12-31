@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
 import { useUser } from '@/composables/user'
@@ -9,7 +9,7 @@ const { getUserById } = useUser()
 const ChangePassword = defineAsyncComponent(() => import('@/components/admin/users/edit/ChangePassword.vue'))
 const EditProfile = defineAsyncComponent(() => import('@/components/admin/users/edit/EditProfile.vue'))
 
-getUserById(route.params.id)
+getUserById(String(route.params.id))
 </script>
 
 <template>

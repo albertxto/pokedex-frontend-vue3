@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useNotification } from '@/composables/notification'
 import { useUser } from '@/composables/user'
 
@@ -29,9 +29,9 @@ const onSubmit = async () => {
   }
   try {
     const response = await addUser(payload)
-    successMessage.value = response
+    successMessage.value = response ?? ''
   } catch (error) {
-    errorMessage.value = error
+    errorMessage.value = String(error)
   }
 }
 </script>

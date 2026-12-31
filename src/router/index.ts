@@ -1,8 +1,15 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import { roles as userRolesConfig } from '@/config/user'
 import { useAuthStore } from '@/stores/auth'
 
-const routes = [
+declare module 'vue-router' {
+  interface RouteMeta {
+    // true: signed in users, false: guests only, array: signed in users with one of the roles
+    auth?: boolean | string[]
+  }
+}
+
+const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'home',
@@ -93,7 +100,7 @@ const routes = [
   }
 ]
 
-const router = createRouter({
+const router: Router = createRouter({
   history: createWebHashHistory(),
   routes
 })

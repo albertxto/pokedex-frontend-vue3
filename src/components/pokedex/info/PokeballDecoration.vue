@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import pokeballImage from '@/assets/images/pokeball.png'
 </script>
 
