@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, onMounted, onUnmounted } from 'vue'
 import { ArrowLeftIcon, ComputerDesktopIcon } from '@heroicons/vue/24/outline'
 import { useNavbar } from '@/composables/navbar'

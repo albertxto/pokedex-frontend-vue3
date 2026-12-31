@@ -2,10 +2,24 @@ import { defineStore } from 'pinia'
 import endpoints from '@/config/endpoints'
 import { limit } from '@/config/favoritePokemon'
 import { httpClient } from '@/plugins/http'
+import type { CountResponse, PaginatedResponse } from '@/types/api'
+import type { FavoritePokemonListItem } from '@/types/pokemon'
 import { getPokemonImageUrlById, pokedexNumberFormat } from '@/utils/stringFormat'
 
+interface FavoritePokemonState {
+  favoriteSelected: number | null
+  isFavorite: boolean
+  isLoadingButton: boolean
+  isLoadingField: boolean
+  isLoadMore: boolean
+  isShowModal: boolean
+  list: FavoritePokemonListItem[]
+  listCount: number
+  page: number
+}
+
 export const useFavoritePokemonStore = defineStore('favoritePokemon', {
-  state: () => ({
+  state: (): FavoritePokemonState => ({
     favoriteSelected: null,
     isFavorite: false,
     isLoadingButton: false,
@@ -30,7 +44,7 @@ export const useFavoritePokemonStore = defineStore('favoritePokemon', {
 
       try {
         const { data } = await httpClient
-          .get(`${endpoints.FAVORITE_POKEMON_LIST}/?limit=${limit}&page=${page}`)
+          .get<PaginatedResponse<{ pokemon: number }>>(`${endpoints.FAVORITE_POKEMON_LIST}/?limit=${limit}&page=${page}`)
         const { results } = data
 
         this.list.push(...results.map((result) => ({
@@ -50,15 +64,17 @@ export const useFavoritePokemonStore = defineStore('favoritePokemon', {
     },
 
     async getFavoritePokemonListCount () {
-      const { data } = await httpClient.get(`${endpoints.FAVORITE_POKEMON_LIST}${endpoints.COUNT}`)
+      const { data } = await httpClient
+        .get<CountResponse>(`${endpoints.FAVORITE_POKEMON_LIST}${endpoints.COUNT}`)
       this.listCount = data.totalResults || 0
       return data
     },
 
-    async getIsFavoritePokemon (pokemonId = '') {
+    async getIsFavoritePokemon (pokemonId: number | string = '') {
       this.isLoadingButton = true
       try {
-        const { data } = await httpClient.get(`${endpoints.FAVORITE_POKEMON}/${pokemonId}`)
+        const { data } = await httpClient
+          .get<{ isFavorite?: boolean } | null>(`${endpoints.FAVORITE_POKEMON}/${pokemonId}`)
         this.isFavorite = !!data?.isFavorite
         return data
       } catch (error) {
@@ -69,7 +85,7 @@ export const useFavoritePokemonStore = defineStore('favoritePokemon', {
       }
     },
 
-    async setIsFavoritePokemon (pokemonId = '') {
+    async setIsFavoritePokemon (pokemonId: number | string = '') {
       this.isLoadingButton = true
       const { isFavorite } = this
       try {

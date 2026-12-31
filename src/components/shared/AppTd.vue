@@ -1,9 +1,8 @@
-<script setup>
-defineProps({
-  colspan: {
-    type: Number,
-    default: 0
-  }
+<script setup lang="ts">
+withDefaults(defineProps<{
+  colspan?: number
+}>(), {
+  colspan: 0
 })
 </script>
 

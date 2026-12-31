@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 
 const PokemonAbout = defineAsyncComponent(() => import('@/components/pokedex/info/about/PokemonAbout.vue'))

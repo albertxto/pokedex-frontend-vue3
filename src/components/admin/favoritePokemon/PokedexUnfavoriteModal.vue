@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { HeartIcon } from '@heroicons/vue/24/outline'
 import { useFavoritePokemon } from '@/composables/favoritePokemon'
 

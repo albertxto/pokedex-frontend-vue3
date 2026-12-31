@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, onMounted } from 'vue'
 
 const HomePage = defineAsyncComponent(() => import('@/components/home/index.vue'))

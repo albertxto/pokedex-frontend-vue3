@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, onMounted } from 'vue'
 import { useUserStore } from '@/stores/user'
 

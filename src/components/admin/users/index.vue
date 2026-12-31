@@ -1,9 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { computed, defineAsyncComponent } from 'vue'
 import { PencilSquareIcon, PlusIcon, TrashIcon } from '@heroicons/vue/24/solid'
 import { useAuth } from '@/composables/auth'
 import { useUser } from '@/composables/user'
 import { roles as userRolesConfig } from '@/config/user'
+import type { TableColumn } from '@/types/ui'
 
 const DeleteUserModal = defineAsyncComponent(() => import('@/components/admin/users/delete/DeleteUserModal.vue'))
 const LazyLoad = defineAsyncComponent(() => import('@/components/shared/LazyLoad.vue'))
@@ -14,7 +15,7 @@ const { getUserList, isLoadingField, isLoadMore, userList } = useUser()
 
 const columnCount = computed(() => isUserRoleAdmin(currentUserRole.value) ? 5 : 4)
 const columns = computed(() => {
-  const array = [
+  const array: TableColumn[] = [
     { name: 'name', label: 'Name', align: 'left' },
     { name: 'email', label: 'Email', align: 'left' },
     { name: 'role', label: 'Role', align: 'left' },
@@ -28,7 +29,9 @@ const columns = computed(() => {
 
 const isShowDeleteButton = (userId = '') => currentUserId.value !== userId
 
-const userRoleLabel = (role = '') => userRolesConfig[role]?.label || ''
+const userRoleLabel = (role = '') => {
+  return Object.values(userRolesConfig).find(({ value }) => value === role)?.label ?? ''
+}
 
 getUserList()
 </script>

@@ -1,10 +1,7 @@
-<script setup>
-defineProps({
-  absolute: {
-    type: Boolean,
-    defautl: false
-  }
-})
+<script setup lang="ts">
+defineProps<{
+  absolute?: boolean
+}>()
 
 const githubUrl = import.meta.env.VITE_GITHUB_URL
 </script>

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import dottedImage from '@/assets/images/dotted.png'
 </script>
 

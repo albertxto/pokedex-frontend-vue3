@@ -1,7 +1,9 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { roles as userRolesConfig } from '@/config/user'
+import { getServerMessage } from '@/plugins/http'
 import { useAuthStore } from '@/stores/auth'
+import type { LoginPayload, RegisterPayload } from '@/types/api'
 
 export const useAuth = () => {
   const router = useRouter()
@@ -15,14 +17,13 @@ export const useAuth = () => {
   // Method
   const isUserRoleAdmin = (role = '') => role === userRolesConfig.admin.value
 
-  const login = async (payload) => {
+  const login = async (payload: LoginPayload) => {
     try {
       await authStore.login(payload)
       router.push({ name: 'dashboard' })
     } catch (error) {
-      if (error.response?.data?.message) {
-        throw error.response.data.message
-      }
+      const message = getServerMessage(error)
+      if (message) throw message
     }
   }
 
@@ -34,16 +35,15 @@ export const useAuth = () => {
     }
   }
 
-  const register = async (payload) => {
+  const register = async (payload: RegisterPayload) => {
     try {
       const response = await authStore.register(payload)
       if (response?.user?.id) {
         return 'Successfully register'
       }
     } catch (error) {
-      if (error.response?.data?.message) {
-        throw error.response.data.message
-      }
+      const message = getServerMessage(error)
+      if (message) throw message
     }
   }
 

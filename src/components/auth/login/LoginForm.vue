@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { useAuth } from '@/composables/auth'
 import { useNotification } from '@/composables/notification'
@@ -24,7 +24,7 @@ const onSubmit = async () => {
   try {
     await login(payload)
   } catch (error) {
-    errorMessage.value = error
+    errorMessage.value = String(error)
   } finally {
     isLoading.value = false
   }

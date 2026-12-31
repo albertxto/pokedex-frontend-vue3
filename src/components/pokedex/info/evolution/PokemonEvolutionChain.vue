@@ -1,23 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { ArrowRightIcon } from '@heroicons/vue/24/solid'
+import type { PokemonEvolution } from '@/types/pokemon'
 
 const PokemonEvolutionImage = defineAsyncComponent(() => import('@/components/pokedex/info/evolution/PokemonEvolutionImage.vue'))
 
-defineProps({
-  evolution: {
-    type: Object,
-    default () {
-      return {
-        fromId: null,
-        fromImage: null,
-        fromName: null,
-        toId: null,
-        toImage: null,
-        toName: null
-      }
-    }
-  }
+withDefaults(defineProps<{
+  evolution?: Partial<PokemonEvolution>
+}>(), {
+  evolution: () => ({})
 })
 </script>
 

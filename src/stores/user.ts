@@ -2,9 +2,29 @@ import { defineStore } from 'pinia'
 import endpoints from '@/config/endpoints'
 import { limit } from '@/config/user'
 import { httpClient } from '@/plugins/http'
+import type {
+  AddUserPayload, ChangePasswordPayload, CountResponse, EditUserPayload, PaginatedResponse, User
+} from '@/types/api'
+
+interface UserState {
+  confirmPassword: string
+  email: string
+  id: string
+  isEmailVerified: boolean
+  isLoadingButton: boolean
+  isLoadingField: boolean
+  isLoadMore: boolean
+  isShowModal: boolean
+  list: User[]
+  listCount: number
+  name: string
+  page: number
+  password: string
+  role: string
+}
 
 export const useUserStore = defineStore('user', {
-  state: () => ({
+  state: (): UserState => ({
     confirmPassword: '',
     email: '',
     id: '',
@@ -34,10 +54,10 @@ export const useUserStore = defineStore('user', {
       this.role = ''
     },
 
-    async addUser ({ email = '', name = '', password = '', role = '' }) {
+    async addUser (payload: AddUserPayload) {
       this.isLoadingButton = true
       try {
-        const { data } = await httpClient.post(endpoints.USERS, { email, name, password, role })
+        const { data } = await httpClient.post<User | null>(endpoints.USERS, payload)
         this.resetForm()
         return data
       } finally {
@@ -45,10 +65,10 @@ export const useUserStore = defineStore('user', {
       }
     },
 
-    async changePasswordById ({ id = '', password = '' }) {
+    async changePasswordById ({ id, password }: ChangePasswordPayload) {
       this.isLoadingButton = true
       try {
-        const { data } = await httpClient.patch(`${endpoints.USERS}/${id}`, { password })
+        const { data } = await httpClient.patch<User | null>(`${endpoints.USERS}/${id}`, { password })
         return data
       } finally {
         this.isLoadingButton = false
@@ -65,10 +85,10 @@ export const useUserStore = defineStore('user', {
       }
     },
 
-    async editUser ({ email = '', id = '', name = '' }) {
+    async editUser ({ email, id, name }: EditUserPayload) {
       this.isLoadingButton = true
       try {
-        const { data } = await httpClient.patch(`${endpoints.USERS}/${id}`, { email, name })
+        const { data } = await httpClient.patch<User | null>(`${endpoints.USERS}/${id}`, { email, name })
         return data
       } finally {
         this.isLoadingButton = false
@@ -78,7 +98,7 @@ export const useUserStore = defineStore('user', {
     async getUserById (id = '') {
       this.resetForm()
       try {
-        const { data } = await httpClient.get(`${endpoints.USERS}/${id}`)
+        const { data } = await httpClient.get<User | null>(`${endpoints.USERS}/${id}`)
         if (data?.id) this.id = data.id
         if (data?.name) this.name = data.name
         if (data?.email) this.email = data.email
@@ -103,7 +123,8 @@ export const useUserStore = defineStore('user', {
       const { page } = this
 
       try {
-        const { data } = await httpClient.get(`${endpoints.USERS}/?limit=${limit}&page=${page}`)
+        const { data } = await httpClient
+          .get<PaginatedResponse<User>>(`${endpoints.USERS}/?limit=${limit}&page=${page}`)
         const { results } = data
 
         this.list.push(...results)
@@ -119,7 +140,7 @@ export const useUserStore = defineStore('user', {
     },
 
     async getUserListCount () {
-      const { data } = await httpClient.get(`${endpoints.USERS}${endpoints.COUNT}`)
+      const { data } = await httpClient.get<CountResponse>(`${endpoints.USERS}${endpoints.COUNT}`)
       this.listCount = data.totalResults || 0
       return data
     }

@@ -2,7 +2,7 @@ export const count = 1025
 
 export const limit = 200
 
-export const stats = {
+export const stats: Record<string, string> = {
   hp: 'HP',
   attack: 'Attack',
   defense: 'Defense',
@@ -11,7 +11,7 @@ export const stats = {
   speed: 'Speed'
 }
 
-export const types = {
+export const types: Record<string, { color: string } | undefined> = {
   bug: {
     color: 'bg-lime-600'
   },

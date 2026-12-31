@@ -1,27 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { colorsRingFocus } from '@/config/colors'
 
-const props = defineProps({
-  modelValue: {
-    type: [Number, String],
-    default: null
-  },
-  name: {
-    type: String,
-    default: ''
-  },
-  label: {
-    type: String,
-    default: ''
-  },
-  val: {
-    type: String,
-    default: ''
-  }
+const props = withDefaults(defineProps<{
+  modelValue?: number | string | null
+  name?: string
+  label?: string
+  val?: string
+}>(), {
+  modelValue: null,
+  name: '',
+  label: '',
+  val: ''
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits<{ 'update:modelValue': [value: number | string | null] }>()
 
 const computedValue = computed({
   get: () => props.modelValue,

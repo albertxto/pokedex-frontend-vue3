@@ -1,26 +1,24 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+import type { Tab } from '@/types/ui'
 
-defineProps({
-  tabs: {
-    type: Array,
-    default () {
-      return []
-    }
-  }
+withDefaults(defineProps<{
+  tabs?: Tab[]
+}>(), {
+  tabs: () => ([])
 })
 
 const indexActive = ref(0)
 
-const emit = defineEmits(['change'])
+const emit = defineEmits<{ change: [value: string] }>()
 
-const changeSelected = (index, tab) => {
+const changeSelected = (index: number, tab: Tab) => {
   if (tab.disable) return
   indexActive.value = index
   emit('change', tab.value)
 }
 
-const componentClass = (index, isDisable) => {
+const componentClass = (index: number, isDisable = false) => {
   const base = [
     indexActive.value === index
       ? 'text-blue-600 border-blue-600 active dark:text-blue-500 dark:border-blue-500'

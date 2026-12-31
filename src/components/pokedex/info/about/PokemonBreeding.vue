@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { usePokemon } from '@/composables/pokemon'
 
@@ -7,8 +7,6 @@ const PokedexGenderField = defineAsyncComponent(() => import('@/components/poked
 const PokedexSection = defineAsyncComponent(() => import('@/components/pokedex/info/PokedexSection.vue'))
 
 const { pokemonEggGroups, pokemonGenders } = usePokemon()
-
-const isPokemonGenderless = () => typeof pokemonGenders.value === 'string'
 </script>
 
 <template>
@@ -17,7 +15,7 @@ const isPokemonGenderless = () => typeof pokemonGenders.value === 'string'
     label="Breeding"
   >
     <PokedexField label="Gender">
-      <template v-if="isPokemonGenderless()">
+      <template v-if="pokemonGenders === 'Genderless'">
         {{ pokemonGenders }}
       </template>
       <div

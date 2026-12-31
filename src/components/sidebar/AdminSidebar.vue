@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent, ref } from 'vue'
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 import {
@@ -9,7 +9,7 @@ const DarkModeButton = defineAsyncComponent(() => import('@/components/headers/D
 const UserDropdown = defineAsyncComponent(() => import('@/components/headers/UserDropdown.vue'))
 
 const collapseShow = ref('hidden')
-const toggleCollapseShow = (classes) => {
+const toggleCollapseShow = (classes: string) => {
   collapseShow.value = classes
 }
 </script>

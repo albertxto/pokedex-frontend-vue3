@@ -1,14 +1,10 @@
-<script setup>
-defineProps({
-  forceWhite: {
-    type: Boolean,
-    default: false
-  },
-  to: {
-    type: [Object, String],
-    default: null
-  }
-})
+<script setup lang="ts">
+import type { RouteLocationRaw } from 'vue-router'
+
+defineProps<{
+  forceWhite?: boolean
+  to: RouteLocationRaw
+}>()
 </script>
 
 <template>

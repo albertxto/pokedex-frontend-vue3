@@ -1,17 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import PokemonMaleIcon from '@/assets/images/male.png'
 import PokemonFemaleIcon from '@/assets/images/female.png'
 
-const props = defineProps({
-  gender: {
-    type: String,
-    default: ''
-  },
-  value: {
-    type: String,
-    default: ''
-  }
+const props = withDefaults(defineProps<{
+  gender?: string
+  value?: string
+}>(), {
+  gender: '',
+  value: ''
 })
 
 const isGenderMale = computed(() => props.gender === 'MALE')

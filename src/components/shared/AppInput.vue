@@ -1,44 +1,27 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref, useSlots } from 'vue'
 import { EyeIcon, EyeSlashIcon } from '@heroicons/vue/24/solid'
 import { colorsRingFocus } from '@/config/colors'
 
-const props = defineProps({
-  autofocus: {
-    type: Boolean,
-    default: false
-  },
-  borderless: {
-    type: Boolean,
-    default: false
-  },
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  modelValue: {
-    type: [Number, String],
-    default: null
-  },
-  placeholder: {
-    type: String,
-    default: ''
-  },
-  transparent: {
-    type: Boolean,
-    default: false
-  },
-  type: {
-    type: String,
-    default: 'text'
-  }
+const props = withDefaults(defineProps<{
+  autofocus?: boolean
+  borderless?: boolean
+  disabled?: boolean
+  modelValue?: number | string | null
+  placeholder?: string
+  transparent?: boolean
+  type?: string
+}>(), {
+  modelValue: null,
+  placeholder: '',
+  type: 'text'
 })
 
 const slots = useSlots()
 const hasLeftSlot = computed(() => slots.left)
 const hasRightSlot = computed(() => slots.right)
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits<{ 'update:modelValue': [value: number | string | null] }>()
 const computedValue = computed({
   get: () => props.modelValue,
   set: (value) => {

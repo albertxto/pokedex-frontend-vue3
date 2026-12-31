@@ -1,13 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { ArrowPathIcon } from '@heroicons/vue/24/outline'
 
-const emits = defineEmits(['intersect'])
+const emits = defineEmits<{ intersect: [] }>()
 
-const intersectRef = ref(null)
+const intersectRef = ref<SVGSVGElement | null>(null)
 
 onMounted(() => {
-  const observer = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         emits('intersect')
@@ -15,7 +15,7 @@ onMounted(() => {
     })
   })
 
-  observer.observe(intersectRef.value)
+  if (intersectRef.value) observer.observe(intersectRef.value)
 })
 </script>
 

@@ -5,10 +5,10 @@ export const useSettingStore = defineStore('setting', {
     darkMode: false
   }),
   actions: {
-    toggleDarkMode (payload = null) {
+    toggleDarkMode (payload: boolean | null = null) {
       const toggle = payload !== null ? payload : !this.darkMode
       document.documentElement.classList[toggle ? 'add' : 'remove']('dark')
-      localStorage.setItem('darkMode', toggle)
+      localStorage.setItem('darkMode', String(toggle))
       this.darkMode = toggle
     }
   }

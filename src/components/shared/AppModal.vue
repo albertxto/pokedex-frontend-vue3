@@ -1,12 +1,9 @@
-<script setup>
-const emits = defineEmits(['close'])
+<script setup lang="ts">
+const emits = defineEmits<{ close: [] }>()
 
-defineProps({
-  show: {
-    type: Boolean,
-    default: false
-  }
-})
+defineProps<{
+  show?: boolean
+}>()
 </script>
 
 <template>

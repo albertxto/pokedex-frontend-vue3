@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { ArrowLeftIcon } from '@heroicons/vue/24/outline'
 

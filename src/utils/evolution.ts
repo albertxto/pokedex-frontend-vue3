@@ -1,8 +1,9 @@
+import type { EvolutionChainLink } from '@/types/pokeapi'
 import { normalizePokeApiName } from '@/utils/stringFormat'
 
 // Describe how a Pokemon evolves, e.g. "(level 16)"
-export const getEvolutionDetail = (evolve) => {
-  const evolutionDetails = []
+export const getEvolutionDetail = (evolve: EvolutionChainLink) => {
+  const evolutionDetails: string[] = []
   evolve?.evolution_details?.forEach((evolutionDetail) => {
     // Level up
     if (evolutionDetail?.min_level) {

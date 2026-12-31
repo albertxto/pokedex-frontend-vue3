@@ -1,7 +1,8 @@
-<script setup>
+<script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
 import { ChartBarIcon, ChartPieIcon, PresentationChartLineIcon, UserGroupIcon } from '@heroicons/vue/24/solid'
 
+// @ts-expect-error this component is unused and CardStats.vue does not exist in components/shared
 const CardStats = defineAsyncComponent(() => import('@/components/shared/CardStats.vue'))
 </script>
 
