@@ -1,50 +1,45 @@
 import { computed } from 'vue'
-import { useStore } from 'vuex'
+import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
+import { usePokemonStore } from '@/stores/pokemon'
 import { capitalize, pokedexNumberFormat } from '@/utils/stringFormat'
 import { validatePokemonRoute } from '@/utils/validation'
 
 export const usePokemon = () => {
-  const store = useStore()
+  const pokemonStore = usePokemonStore()
   const route = useRoute()
   const router = useRouter()
 
+  // State
+  const {
+    about: pokemonAbout,
+    baseExperience: pokemonBaseExperience,
+    baseHappiness: pokemonBaseHappiness,
+    baseStats: pokemonBaseStats,
+    eggGroupsText: pokemonEggGroups,
+    evolutionChainId: pokemonEvolutionChainId,
+    evolutions: pokemonEvolutions,
+    formSelected: pokemonFormSelected,
+    genders: pokemonGenders,
+    genus: pokemonGenus,
+    heightText: pokemonHeight,
+    isLoading: pokemonIsLoading,
+    isLoadingEvolution: pokemonIsLoadingEvolution,
+    name: pokemonName,
+    types: pokemonTypes,
+    varietiesCount: pokemonVarietiesCount,
+    varietyOptions: pokemonVarietyOptions,
+    weightText: pokemonWeight
+  } = storeToRefs(pokemonStore)
+
   // Computed
-  const pokemonAbout = computed(() => store.getters['pokemon/about'])
-  const pokemonBaseExperience = computed(() => store.getters['pokemon/baseExperience'])
-  const pokemonBaseHappiness = computed(() => store.getters['pokemon/baseHappiness'])
-  const pokemonBaseStats = computed(() => store.getters['pokemon/baseStats'])
-  const pokemonEggGroups = computed(() => store.getters['pokemon/eggGroups'])
-  const pokemonEvolutionChainId = computed(() => store.getters['pokemon/evolutionChainId'])
-  const pokemonEvolutions = computed(() => store.getters['pokemon/evolutions'])
-  const pokemonFormSelected = computed({
-    get: () => store.getters['pokemon/formSelected'],
-    set: (value) => {
-      store.commit('pokemon/SET_FORM_SELECTED', value)
-    }
-  })
-  const pokemonGenders = computed(() => store.getters['pokemon/genders'])
-  const pokemonGenus = computed(() => store.getters['pokemon/genus'])
-  const pokemonHeight = computed(() => store.getters['pokemon/height'])
   const pokemonId = computed(() => pokedexNumberFormat(route.params.id))
-  const pokemonIsLoading = computed(() => store.getters['pokemon/isLoading'])
-  const pokemonIsLoadingEvolution = computed({
-    get: () => store.getters['pokemon/isLoadingEvolution'],
-    set: (value) => {
-      store.commit('pokemon/SET_IS_LOADING_EVOLUTION', value)
-    }
-  })
-  const pokemonName = computed(() => store.getters['pokemon/name'])
   const pokemonSwiper = computed({
-    get: () => store.getters['pokemon/swiper'],
+    get: () => pokemonStore.swiper,
     set: (value) => {
-      store.commit('pokemon/SET_SWIPER', value)
+      pokemonStore.setSwiper(value)
     }
   })
-  const pokemonTypes = computed(() => store.getters['pokemon/types'])
-  const pokemonVarietiesCount = computed(() => store.getters['pokemon/varietiesCount'])
-  const pokemonVarietyOptions = computed(() => store.getters['pokemon/varietyOptions'])
-  const pokemonWeight = computed(() => store.getters['pokemon/weight'])
 
   // Method
   const calculatePokemonBaseStatPercentage = (stat = 0) => {
@@ -66,7 +61,7 @@ export const usePokemon = () => {
 
     // Call get pokemon by id API
     try {
-      await store.dispatch('pokemon/getPokemonById', pokemonId)
+      await pokemonStore.getPokemonById(pokemonId)
     } catch (error) {
       console.error(error)
     }
@@ -83,7 +78,7 @@ export const usePokemon = () => {
   const getPokemonEvolutionChain = async () => {
     pokemonIsLoadingEvolution.value = true
     try {
-      await store.dispatch('pokemon/getPokemonEvolutionChain')
+      await pokemonStore.getPokemonEvolutionChain()
     } catch (error) {
       console.error(error)
     } finally {
@@ -93,7 +88,7 @@ export const usePokemon = () => {
 
   const getPokemonFormById = async (id = 1) => {
     try {
-      await store.dispatch('pokemon/getPokemonFormById', id)
+      await pokemonStore.getPokemonFormById(id)
     } catch (error) {
       console.error(error)
     }

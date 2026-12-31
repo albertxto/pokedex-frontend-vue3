@@ -1,36 +1,23 @@
-import { computed } from 'vue'
-import { useStore } from 'vuex'
+import { storeToRefs } from 'pinia'
 import { useRoute } from 'vue-router'
+import { useFavoritePokemonStore } from '@/stores/favoritePokemon'
 import { validatePokemonRoute } from '@/utils/validation'
 
 export const useFavoritePokemon = () => {
-  const store = useStore()
+  const favoritePokemonStore = useFavoritePokemonStore()
   const route = useRoute()
 
-  // Computed
-  const favoritePokemonSelected = computed({
-    get: () => store.getters['favoritePokemon/favoriteSelected'],
-    set: (value) => {
-      store.commit('favoritePokemon/SET_FAVORITE_SELECTED', value)
-    }
-  })
-  const favoritePokemonList = computed(() => store.getters['favoritePokemon/list'])
-  const favoritePokemonListCount = computed(() => store.getters['favoritePokemon/listCount'])
-  const isFavorite = computed({
-    get: () => store.getters['favoritePokemon/isFavorite'],
-    set: (value) => {
-      store.commit('favoritePokemon/SET_IS_FAVORITE', value)
-    }
-  })
-  const isLoadingButton = computed(() => store.getters['favoritePokemon/isLoadingButton'])
-  const isLoadingField = computed(() => store.getters['favoritePokemon/isLoadingField'])
-  const isLoadMore = computed(() => store.getters['favoritePokemon/isLoadMore'])
-  const isShowModal = computed({
-    get: () => store.getters['favoritePokemon/isShowModal'],
-    set: (value) => {
-      store.commit('favoritePokemon/SET_IS_SHOW_MODAL', value)
-    }
-  })
+  // State
+  const {
+    favoriteSelected: favoritePokemonSelected,
+    isFavorite,
+    isLoadingButton,
+    isLoadingField,
+    isLoadMore,
+    isShowModal,
+    list: favoritePokemonList,
+    listCount: favoritePokemonListCount
+  } = storeToRefs(favoritePokemonStore)
 
   // Method
   const closeModal = () => {
@@ -39,7 +26,7 @@ export const useFavoritePokemon = () => {
 
   const getFavoritePokemonList = async (nextPage = false) => {
     try {
-      await store.dispatch('favoritePokemon/getFavoritePokemonList', nextPage)
+      await favoritePokemonStore.getFavoritePokemonList(nextPage)
     } catch (error) {
       console.error(error)
     }
@@ -47,7 +34,7 @@ export const useFavoritePokemon = () => {
 
   const getFavoritePokemonListCount = async () => {
     try {
-      await store.dispatch('favoritePokemon/getFavoritePokemonListCount')
+      await favoritePokemonStore.getFavoritePokemonListCount()
     } catch (error) {
       console.error(error)
     }
@@ -56,7 +43,7 @@ export const useFavoritePokemon = () => {
   const getIsFavoritePokemon = async () => {
     if (validatePokemonRoute(route.params.id)) return
     try {
-      await store.dispatch('favoritePokemon/getIsFavoritePokemon', route.params.id)
+      await favoritePokemonStore.getIsFavoritePokemon(route.params.id)
     } catch (error) {
       console.error(error)
     }
@@ -69,7 +56,7 @@ export const useFavoritePokemon = () => {
     else pokemonId = route.params.id
 
     try {
-      await store.dispatch('favoritePokemon/setIsFavoritePokemon', pokemonId)
+      await favoritePokemonStore.setIsFavoritePokemon(pokemonId)
     } catch (error) {
       console.error(error)
     }

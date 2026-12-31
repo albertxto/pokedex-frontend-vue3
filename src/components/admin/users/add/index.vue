@@ -1,13 +1,13 @@
 <script setup>
 import { defineAsyncComponent, onMounted } from 'vue'
-import { useStore } from 'vuex'
+import { useUserStore } from '@/stores/user'
 
 const AddUser = defineAsyncComponent(() => import('@/components/admin/users/add/AddUser.vue'))
 
-const store = useStore()
+const userStore = useUserStore()
 
 onMounted(() => {
-  store.commit('user/RESET')
+  userStore.resetForm()
 })
 </script>
 

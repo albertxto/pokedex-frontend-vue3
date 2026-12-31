@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import { useStore } from 'vuex'
 import { MoonIcon, SunIcon } from '@heroicons/vue/24/outline'
+import { useSettingStore } from '@/stores/setting'
 
 defineProps({
   forceWhite: {
@@ -10,12 +10,12 @@ defineProps({
   }
 })
 
-const store = useStore()
+const settingStore = useSettingStore()
 
-const darkMode = computed(() => store.getters['setting/darkMode'])
+const darkMode = computed(() => settingStore.darkMode)
 
 const toggleDarkMode = () => {
-  store.dispatch('setting/toggleDarkMode')
+  settingStore.toggleDarkMode()
 }
 </script>
 

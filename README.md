@@ -33,7 +33,6 @@ This project is developed using Vue 3 in Vite and uses Vue 3 `<script setup>` SF
 ## To Do
 
 - [ ] TypeScript
-- [ ] Replace Vuex with Pinia
 - [ ] Unit testing
 - [ ] Component testing
 - [ ] Pokemon moves

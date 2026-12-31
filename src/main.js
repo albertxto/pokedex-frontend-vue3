@@ -1,11 +1,11 @@
 import { createApp, defineAsyncComponent } from 'vue'
+import { createPinia } from 'pinia'
 import '@/assets/styles/index.css'
 import App from '@/App.vue'
 import router from '@/router'
-import store from '@/store'
+import { useAuthStore } from '@/stores/auth'
+import { useSettingStore } from '@/stores/setting'
 import { registerSW } from 'virtual:pwa-register'
-
-import { parseJwt } from '@/utils/stringFormat'
 
 const AppButton = defineAsyncComponent(() => import('@/components/shared/AppButton.vue'))
 const AppCard = defineAsyncComponent(() => import('@/components/shared/AppCard.vue'))
@@ -20,36 +20,24 @@ const AppTable = defineAsyncComponent(() => import('@/components/shared/AppTable
 const AppTabs = defineAsyncComponent(() => import('@/components/shared/AppTabs.vue'))
 const AppTd = defineAsyncComponent(() => import('@/components/shared/AppTd.vue'))
 
+// Create vue app
+const app = createApp(App)
+
+// Use pinia, must be installed before any store is used
+app.use(createPinia())
+
+const authStore = useAuthStore()
+const settingStore = useSettingStore()
+
 // Init dark mode
 if ((!localStorage.getItem('darkMode') &&
   window.matchMedia('(prefers-color-scheme: dark)').matches) ||
   localStorage.getItem('darkMode') === 'true') {
-  store.dispatch('setting/toggleDarkMode', true)
+  settingStore.toggleDarkMode(true)
 }
 
-// Init access token
-if (localStorage.getItem('accessToken')) {
-  const accessToken = localStorage.getItem('accessToken')
-  store.commit('auth/SET_ACCESS_TOKEN', accessToken)
-
-  // Parse JWT payload
-  const currentUser = parseJwt(accessToken)
-  store.commit('auth/SET_CURRENT_USER_EMAIL', currentUser.email)
-  store.commit('auth/SET_CURRENT_USER_ID', currentUser.sub)
-  store.commit('auth/SET_CURRENT_USER_NAME', currentUser.name)
-  store.commit('auth/SET_CURRENT_USER_ROLE', currentUser.role)
-}
-
-// Init refresh token
-if (localStorage.getItem('refreshToken')) {
-  store.commit('auth/SET_REFRESH_TOKEN', localStorage.getItem('refreshToken'))
-}
-
-// Create vue app
-const app = createApp(App)
-
-// Use vuex
-app.use(store)
+// Init access token and refresh token, the router guards depend on them
+authStore.init()
 
 // Use vue router
 app.use(router)
