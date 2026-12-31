@@ -19,7 +19,7 @@ const toggleCollapseShow = (classes) => {
     <div class="flex flex-wrap items-center justify-between w-full px-0 mx-auto md:flex-col md:items-stretch md:min-h-full md:flex-nowrap">
       <!-- Toggler -->
       <button
-        class="px-3 py-1 text-xl leading-none bg-transparent border border-transparent border-solid rounded cursor-pointer hover:text-slate-400 md:hidden"
+        class="px-3 py-1 text-xl leading-none bg-transparent border border-transparent border-solid rounded-sm cursor-pointer hover:text-slate-400 md:hidden"
         type="button"
         @click="toggleCollapseShow('bg-white dark:bg-slate-900 m-2 py-3 px-6')"
       >
@@ -46,7 +46,7 @@ const toggleCollapseShow = (classes) => {
 
       <!-- Collapse -->
       <div
-        class="absolute top-0 left-0 right-0 z-40 items-center flex-1 h-auto overflow-x-hidden overflow-y-auto rounded shadow md:flex md:flex-col md:items-stretch md:relative md:mt-4 md:shadow-none"
+        class="absolute top-0 left-0 right-0 z-40 items-center flex-1 h-auto overflow-x-hidden overflow-y-auto rounded-sm shadow-sm md:flex md:flex-col md:items-stretch md:relative md:mt-4 md:shadow-none"
         :class="collapseShow"
       >
         <!-- Collapse header -->
@@ -63,7 +63,7 @@ const toggleCollapseShow = (classes) => {
             <div class="flex justify-end w-6/12">
               <button
                 type="button"
-                class="px-3 py-1 text-xl leading-none text-black bg-transparent border border-transparent border-solid rounded cursor-pointer dark:text-white md:hidden"
+                class="px-3 py-1 text-xl leading-none text-black bg-transparent border border-transparent border-solid rounded-sm cursor-pointer dark:text-white md:hidden"
                 @click="toggleCollapseShow('hidden')"
               >
                 <XMarkIcon class="w-5 h-5 hover:text-slate-400" />

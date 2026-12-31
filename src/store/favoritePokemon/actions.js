@@ -1,5 +1,5 @@
 import endpoints from '@/config/endpoints'
-import { axiosInstance } from '@/plugins/axios'
+import { httpClient } from '@/plugins/http'
 import { limit } from '@/config/favoritePokemon'
 import { getPokemonImageUrlById, pokedexNumberFormat } from '@/utils/stringFormat'
 
@@ -14,7 +14,7 @@ export function getFavoritePokemonList ({ commit, getters }, nextPage = false) {
 
   const { page } = getters
 
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.FAVORITE_POKEMON_LIST}/?limit=${limit}&page=${page}`)
     .then((response) => {
       const { results } = response.data
@@ -52,7 +52,7 @@ export function getFavoritePokemonList ({ commit, getters }, nextPage = false) {
 }
 
 export function getFavoritePokemonListCount ({ commit }) {
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.FAVORITE_POKEMON_LIST}${endpoints.COUNT}`)
     .then((response) => {
       const { totalResults } = response.data
@@ -67,7 +67,7 @@ export function getFavoritePokemonListCount ({ commit }) {
 
 export function getIsFavoritePokemon ({ commit }, pokemonId = '') {
   commit('SET_IS_LOADING_BUTTON', true)
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.FAVORITE_POKEMON}/${pokemonId}`)
     .then((response) => {
       if (response?.data?.isFavorite) {
@@ -90,7 +90,7 @@ export function getIsFavoritePokemon ({ commit }, pokemonId = '') {
 export function setIsFavoritePokemon ({ commit, getters }, pokemonId = '') {
   commit('SET_IS_LOADING_BUTTON', true)
   const { isFavorite } = getters
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(`${endpoints.FAVORITE_POKEMON}/${pokemonId}`)
     .then((response) => {
       commit('SET_IS_FAVORITE', !isFavorite)

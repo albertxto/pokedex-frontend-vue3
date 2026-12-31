@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@import './colors.css';
+
+@plugin '@tailwindcss/forms';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Keep the v3 behavior, v4 only applies hover styles on devices that support hover */
+@custom-variant hover (&:hover);
+
+@utility container {
+  margin-inline: auto;
+
+  &.pokedex-slider {
+    @variant md {
+      max-width: 640px;
+    }
+
+    @variant lg {
+      max-width: 768px;
+    }
+
+    @variant xl {
+      max-width: 1024px;
+    }
+
+    @variant 2xl {
+      max-width: 1280px;
+    }
+  }
+}
+
+@utility bg-full {
+  background-size: 100%;
+}
+
+@theme {
+  /* v3 default font stack */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --animate-spin-fast: spin 0.5s linear infinite;
+  --animate-spin-slow: spin 5s linear infinite;
+
+  --text-55: 55rem;
+
+  --inset--100: -100%;
+  --inset--225-px: -225px;
+  --inset--160-px: -160px;
+  --inset--150-px: -150px;
+  --inset--94-px: -94px;
+  --inset--50-px: -50px;
+  --inset--29-px: -29px;
+  --inset--20-px: -20px;
+
+  --inset-25-px: 25px;
+  --inset-40-px: 40px;
+  --inset-95-px: 95px;
+  --inset-145-px: 145px;
+  --inset-195-px: 195px;
+  --inset-210-px: 210px;
+  --inset-260-px: 260px;
+
+  --height-70-px: 70px;
+  --height-95-px: 95px;
+  --height-350-px: 350px;
+  --height-500-px: 500px;
+  --height-550-px: 550px;
+  --height-600-px: 600px;
+
+  --max-height-860-px: 860px;
+
+  --container-100-px: 100px;
+  --container-120-px: 120px;
+  --container-150-px: 150px;
+  --container-180-px: 180px;
+  --container-200-px: 200px;
+  --container-210-px: 210px;
+  --container-580-px: 580px;
+
+  --min-height-screen-60: 60vh;
+  --min-height-screen-75: 75vh;
+
+  --min-width-48: 12rem;
+  --min-width-140-px: 140px;
+
+  --z-index-2: 2;
+  --z-index-3: 3;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* v4 also resets the padding of options */
+  option {
+    padding: revert;
+  }
+}
+
+.swiper {
+  width: 100%;
+}
+
+.swiper .swiper-slide {
+  text-align: center;
+
+  /* Center slide text vertically */
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}

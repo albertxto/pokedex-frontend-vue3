@@ -76,7 +76,7 @@ const componentClass = computed(() => {
 </script>
 
 <template>
-  <div class="flex rounded-md shadow-sm">
+  <div class="flex rounded-md shadow-xs">
     <span
       v-if="hasLeftSlot"
       class="inline-flex items-center px-3 text-sm text-gray-500 bg-gray-100 border border-r-0 border-gray-300 dark:bg-gray-800 dark:border-gray-400 rounded-l-md"
@@ -86,7 +86,7 @@ const componentClass = computed(() => {
 
     <input
       v-model.trim="computedValue"
-      class="flex-1 block w-full text-sm border-gray-300 rounded dark:bg-slate-800 dark:border-gray-400"
+      class="flex-1 block w-full text-sm border-gray-300 rounded-sm focus:border-blue-600 dark:bg-slate-800 dark:border-gray-400"
       :class="componentClass"
       :autofocus="autofocus"
       :disabled="disabled"

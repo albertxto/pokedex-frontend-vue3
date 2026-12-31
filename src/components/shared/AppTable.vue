@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="relative flex flex-col w-full min-w-0 break-words bg-white rounded shadow-lg dark:bg-slate-900">
+  <div class="relative flex flex-col w-full min-w-0 wrap-break-word bg-white rounded-sm shadow-lg dark:bg-slate-900">
     <div class="px-4 py-3 mb-0 border-0 rounded-t">
       <div class="relative flex flex-wrap items-center w-full max-w-full px-4">
         <slot name="header" />

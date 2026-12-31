@@ -1,10 +1,10 @@
 import endpoints from '@/config/endpoints'
-import { axiosInstance } from '@/plugins/axios'
+import { httpClient } from '@/plugins/http'
 import { parseJwt } from '@/utils/stringFormat'
 
 export function login ({ commit }, payload = { email: '', password: '' }) {
   commit('SET_IS_LOADING', true)
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(endpoints.AUTH.LOGIN, payload)
     .then((response) => {
       if (response.data.tokens && response.data.user) {
@@ -43,7 +43,7 @@ export function logout ({ commit, getters }) {
     refreshToken
   }
 
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(endpoints.AUTH.LOGOUT, payload)
     .then((response) => {
       resolve(response)
@@ -62,7 +62,7 @@ export function refreshToken ({ commit, getters }) {
   const payload = {
     refreshToken
   }
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(endpoints.AUTH.REFRESH_TOKEN, payload)
     .then((response) => {
       const { access, refresh } = response.data
@@ -94,7 +94,7 @@ export function refreshToken ({ commit, getters }) {
 
 export function register ({ commit }, payload) {
   commit('SET_IS_LOADING', true)
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(endpoints.AUTH.REGISTER, payload)
     .then((response) => {
       resolve(response.data)

@@ -41,7 +41,7 @@ const hasRightSlot = computed(() => slots.right)
 <template>
   <div
     :class="componentClass"
-    class="px-3 py-6 mx-6 mb-6 text-white transition-colors duration-150 border rounded md:py-3 md:mx-0 last:mb-0"
+    class="px-3 py-6 mx-6 mb-6 text-white transition-colors duration-150 border rounded-sm md:py-3 md:mx-0 last:mb-0"
   >
     <div class="items-center justify-between block md:flex">
       <div class="flex items-center justify-center mb-6 md:mb-0">

@@ -57,7 +57,7 @@ const componentClass = computed(() => {
 
 <template>
   <button
-    class="inline-flex items-center justify-center font-bold uppercase transition-colors duration-150 border rounded cursor-pointer whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2"
+    class="inline-flex items-center justify-center font-bold uppercase transition-colors duration-150 border rounded-sm cursor-pointer whitespace-nowrap focus:outline-hidden focus:ring-2 focus:ring-offset-2"
     :class="componentClass"
     :disabled="isDisabled"
     :type="type"

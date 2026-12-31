@@ -31,7 +31,7 @@ const componentClass = computed(() => {
 <template>
   <div class="relative">
     <div
-      class="flex overflow-hidden text-xs rounded"
+      class="flex overflow-hidden text-xs rounded-sm"
       :class="[componentClass, { 'bg-green-200': value >= 39, 'bg-red-200': value < 39 }]"
     >
       <div

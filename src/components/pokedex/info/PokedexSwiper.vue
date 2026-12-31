@@ -14,7 +14,7 @@ import 'swiper/css/pagination'
 import 'swiper/css/virtual'
 
 // Import Swiper core and required modules
-import { Keyboard, Virtual } from 'swiper'
+import { Keyboard, Virtual } from 'swiper/modules'
 
 // Composition API
 const { pokemonSwiper } = usePokemon()
@@ -77,6 +77,7 @@ onUnmounted(() => {
     :observer="true"
     :observe-parents="true"
     :slides-per-view="2"
+    :threshold="0"
     :virtual="true"
     @swiper="setSwiperRef"
     @slide-change="onSlideChange"

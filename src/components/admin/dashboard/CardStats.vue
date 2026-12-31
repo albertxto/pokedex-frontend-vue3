@@ -18,10 +18,10 @@ defineProps({
 </script>
 
 <template>
-  <div class="relative flex flex-col min-w-0 break-words bg-white rounded shadow-lg">
+  <div class="relative flex flex-col min-w-0 wrap-break-word bg-white rounded-sm shadow-lg">
     <div class="flex-auto p-5">
       <div class="flex flex-wrap">
-        <div class="relative flex-1 flex-grow w-full max-w-full pr-4">
+        <div class="relative flex-1 grow w-full max-w-full pr-4">
           <h5 class="text-xs font-bold uppercase text-slate-400">
             {{ subtitle }}
           </h5>

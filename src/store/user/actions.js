@@ -1,6 +1,6 @@
 import endpoints from '@/config/endpoints'
 import { limit } from '@/config/user'
-import { axiosInstance } from '@/plugins/axios'
+import { httpClient } from '@/plugins/http'
 
 export function addUser ({ commit }, { email = '', name = '', password = '', role = '' }) {
   commit('SET_IS_LOADING_BUTTON', true)
@@ -10,7 +10,7 @@ export function addUser ({ commit }, { email = '', name = '', password = '', rol
     password,
     role
   }
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .post(endpoints.USERS, payload)
     .then((response) => {
       commit('RESET')
@@ -30,7 +30,7 @@ export function changePasswordById ({ commit }, { id = '', password = '' }) {
   const payload = {
     password
   }
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .patch(`${endpoints.USERS}/${id}`, payload)
     .then((response) => {
       resolve(response.data)
@@ -46,7 +46,7 @@ export function changePasswordById ({ commit }, { id = '', password = '' }) {
 
 export function deleteUser ({ commit }, id = '') {
   commit('SET_IS_LOADING_BUTTON', true)
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .delete(`${endpoints.USERS}/${id}`)
     .then((response) => {
       resolve(response.data)
@@ -66,7 +66,7 @@ export function editUser ({ commit }, { email = '', id = '', name = '' }) {
     email,
     name
   }
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .patch(`${endpoints.USERS}/${id}`, payload)
     .then((response) => {
       resolve(response.data)
@@ -82,7 +82,7 @@ export function editUser ({ commit }, { email = '', id = '', name = '' }) {
 
 export function getUserById ({ commit }, id = '') {
   commit('RESET')
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.USERS}/${id}`)
     .then((response) => {
       const { data } = response
@@ -114,7 +114,7 @@ export function getUserList ({ commit, getters }, nextPage = false) {
 
   const { page } = getters
 
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.USERS}/?limit=${limit}&page=${page}`)
     .then((response) => {
       const { results } = response.data
@@ -147,7 +147,7 @@ export function getUserList ({ commit, getters }, nextPage = false) {
 }
 
 export function getUserListCount ({ commit }) {
-  return new Promise((resolve, reject) => axiosInstance
+  return new Promise((resolve, reject) => httpClient
     .get(`${endpoints.USERS}${endpoints.COUNT}`)
     .then((response) => {
       const { totalResults } = response.data

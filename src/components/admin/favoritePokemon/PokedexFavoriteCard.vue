@@ -29,7 +29,7 @@ const isShowCard = computed(() => !!props.pokemonId)
     class="capitalize"
     :to="{ name: 'pokedexInfo', params: { id: pokemonId } }"
   >
-    <div class="p-4 overflow-hidden h-44 rounded-2xl hover:opacity-75 bg-gradient-to-b from-slate-200 to-slate-400 dark:from-slate-700 dark:to-slate-900">
+    <div class="p-4 overflow-hidden h-44 rounded-2xl hover:opacity-75 bg-linear-to-b/srgb from-slate-200 to-slate-400 dark:from-slate-700 dark:to-slate-900">
       <div class="relative">
         <div>{{ number }}</div>
         <PokedexUnfavoriteButton :pokemon-id="pokemonId" />

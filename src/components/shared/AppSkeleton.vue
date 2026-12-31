@@ -2,7 +2,7 @@
 defineProps({
   type: {
     type: String,
-    default: 'rounded'
+    default: 'rounded-sm'
   }
 })
 </script>
