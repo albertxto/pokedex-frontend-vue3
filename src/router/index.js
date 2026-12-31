@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import store from '@/store'
 import { roles as userRolesConfig } from '@/config/user'
+import { useAuthStore } from '@/stores/auth'
 
 const routes = [
   {
@@ -100,18 +100,20 @@ const router = createRouter({
 
 // Global before guards
 router.beforeEach((to) => {
+  const authStore = useAuthStore()
+
   // Check if user is authenticated
   const recordsAuthenticated = to.matched.find((record) => {
     return record.meta?.auth === true || Array.isArray(record.meta?.auth)
   })
-  if (recordsAuthenticated && !store.getters['auth/isAuthenticated']) {
+  if (recordsAuthenticated && !authStore.isAuthenticated) {
     return { name: 'login' }
   }
 
   // Check if user is authorized
   const recordsAuthorized = to.matched.find((record) => {
     return Array.isArray(record.meta?.auth) &&
-      !record.meta.auth.includes(store.getters['auth/currentUserRole'])
+      !record.meta.auth.includes(authStore.currentUser.role)
   })
   if (recordsAuthorized) {
     return { name: 'dashboard' }
@@ -119,7 +121,7 @@ router.beforeEach((to) => {
 
   // Check if user is not authenticated
   const recordsNotAuthenticated = to.matched.find((record) => record.meta?.auth === false)
-  if (recordsNotAuthenticated && store.getters['auth/isAuthenticated']) {
+  if (recordsNotAuthenticated && authStore.isAuthenticated) {
     return { name: 'dashboard' }
   }
 })

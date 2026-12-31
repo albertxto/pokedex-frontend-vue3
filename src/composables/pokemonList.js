@@ -1,20 +1,22 @@
-import { computed } from 'vue'
-import { useStore } from 'vuex'
+import { storeToRefs } from 'pinia'
+import { usePokemonListStore } from '@/stores/pokemonList'
 
 export const usePokemonList = () => {
-  const store = useStore()
+  const store = usePokemonListStore()
 
-  // Computed
-  const isLoadingButton = computed(() => store.getters['pokemonList/isLoadingButton'])
-  const isLoadingField = computed(() => store.getters['pokemonList/isLoadingField'])
-  const isLoadMore = computed(() => store.getters['pokemonList/isLoadMore'])
-  const pokemonList = computed(() => store.getters['pokemonList/list'])
-  const pokemonListOffset = computed(() => store.getters['pokemonList/offset'])
+  // State
+  const {
+    isLoadingButton,
+    isLoadingField,
+    isLoadMore,
+    list: pokemonList,
+    offset: pokemonListOffset
+  } = storeToRefs(store)
 
   // Method
   const getPokemonList = async (nextPage = false) => {
     try {
-      await store.dispatch('pokemonList/getPokemonList', nextPage)
+      await store.getPokemonList(nextPage)
     } catch (error) {
       console.error(error)
     }

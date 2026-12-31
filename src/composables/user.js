@@ -1,73 +1,29 @@
-import { computed } from 'vue'
-import { useStore } from 'vuex'
+import { storeToRefs } from 'pinia'
+import { useUserStore } from '@/stores/user'
 
 export const useUser = () => {
-  const store = useStore()
+  const store = useUserStore()
 
-  // Computed
-  const isLoadingButton = computed(() => store.getters['user/isLoadingButton'])
-
-  const isLoadingField = computed(() => store.getters['user/isLoadingField'])
-
-  const isLoadMore = computed(() => store.getters['user/isLoadMore'])
-
-  const isShowModal = computed({
-    get: () => store.getters['user/isShowModal'],
-    set: (value) => {
-      store.commit('user/SET_IS_SHOW_MODAL', value)
-    }
-  })
-
-  const userConfirmPassword = computed({
-    get: () => store.getters['user/confirmPassword'],
-    set: (value) => {
-      store.commit('user/SET_CONFIRM_PASSWORD', value)
-    }
-  })
-
-  const userEmail = computed({
-    get: () => store.getters['user/email'],
-    set: (value) => {
-      store.commit('user/SET_EMAIL', value)
-    }
-  })
-
-  const userId = computed({
-    get: () => store.getters['user/id'],
-    set: (value) => {
-      store.commit('user/SET_ID', value)
-    }
-  })
-
-  const userList = computed(() => store.getters['user/list'])
-
-  const userListCount = computed(() => store.getters['user/listCount'])
-
-  const userName = computed({
-    get: () => store.getters['user/name'],
-    set: (value) => {
-      store.commit('user/SET_NAME', value)
-    }
-  })
-
-  const userPassword = computed({
-    get: () => store.getters['user/password'],
-    set: (value) => {
-      store.commit('user/SET_PASSWORD', value)
-    }
-  })
-
-  const userRole = computed({
-    get: () => store.getters['user/role'],
-    set: (value) => {
-      store.commit('user/SET_ROLE', value)
-    }
-  })
+  // State
+  const {
+    confirmPassword: userConfirmPassword,
+    email: userEmail,
+    id: userId,
+    isLoadingButton,
+    isLoadingField,
+    isLoadMore,
+    isShowModal,
+    list: userList,
+    listCount: userListCount,
+    name: userName,
+    password: userPassword,
+    role: userRole
+  } = storeToRefs(store)
 
   // Method
   const addUser = async (payload) => {
     try {
-      const response = await store.dispatch('user/addUser', payload)
+      const response = await store.addUser(payload)
       if (response?.id) {
         return 'Successfully added user'
       }
@@ -80,7 +36,7 @@ export const useUser = () => {
 
   const changePasswordById = async (payload) => {
     try {
-      const response = await store.dispatch('user/changePasswordById', payload)
+      const response = await store.changePasswordById(payload)
       if (response?.id) {
         return 'Password changed successfully'
       }
@@ -99,7 +55,7 @@ export const useUser = () => {
 
   const editUser = async (payload) => {
     try {
-      const response = await store.dispatch('user/editUser', payload)
+      const response = await store.editUser(payload)
       if (response?.id) {
         return 'Successfully updated user'
       }
@@ -113,7 +69,7 @@ export const useUser = () => {
   const deleteUser = async () => {
     if (userId.value) {
       try {
-        await store.dispatch('user/deleteUser', userId.value)
+        await store.deleteUser(userId.value)
         await getUserList()
         closeModal()
       } catch (error) {
@@ -124,7 +80,7 @@ export const useUser = () => {
 
   const getUserById = async (id = '') => {
     try {
-      await store.dispatch('user/getUserById', id)
+      await store.getUserById(id)
     } catch (error) {
       console.error(error)
     }
@@ -132,7 +88,7 @@ export const useUser = () => {
 
   const getUserList = async (nextPage = false) => {
     try {
-      await store.dispatch('user/getUserList', nextPage)
+      await store.getUserList(nextPage)
     } catch (error) {
       console.error(error)
     }
@@ -140,7 +96,7 @@ export const useUser = () => {
 
   const getUserListCount = async () => {
     try {
-      await store.dispatch('user/getUserListCount')
+      await store.getUserListCount()
     } catch (error) {
       console.error(error)
     }

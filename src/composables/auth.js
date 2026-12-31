@@ -1,23 +1,23 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { useStore } from 'vuex'
 import { roles as userRolesConfig } from '@/config/user'
+import { useAuthStore } from '@/stores/auth'
 
 export const useAuth = () => {
   const router = useRouter()
-  const store = useStore()
+  const store = useAuthStore()
 
   // Computed
-  const currentUserId = computed(() => store.getters['auth/currentUserId'])
-  const currentUserRole = computed(() => store.getters['auth/currentUserRole'])
-  const isAuthenticated = computed(() => store.getters['auth/isAuthenticated'])
+  const currentUserId = computed(() => store.currentUser.id)
+  const currentUserRole = computed(() => store.currentUser.role)
+  const isAuthenticated = computed(() => store.isAuthenticated)
 
   // Method
   const isUserRoleAdmin = (role = '') => role === userRolesConfig.admin.value
 
   const login = async (payload) => {
     try {
-      await store.dispatch('auth/login', payload)
+      await store.login(payload)
       router.push({ name: 'dashboard' })
     } catch (error) {
       if (error.response?.data?.message) {
@@ -28,7 +28,7 @@ export const useAuth = () => {
 
   const logout = async () => {
     try {
-      await store.dispatch('auth/logout')
+      await store.logout()
     } catch (error) {
       console.error(error)
     }
@@ -36,7 +36,7 @@ export const useAuth = () => {
 
   const register = async (payload) => {
     try {
-      const response = await store.dispatch('auth/register', payload)
+      const response = await store.register(payload)
       if (response?.user?.id) {
         return 'Successfully register'
       }

@@ -1,23 +1,13 @@
-import { computed } from 'vue'
-import { useStore } from 'vuex'
+import { storeToRefs } from 'pinia'
 import pokemonData from '@/config/pokemon.json'
+import { usePokemonSearchStore } from '@/stores/pokemonSearch'
 
 export const usePokemonSearch = () => {
-  const store = useStore()
-
-  // Computed
-  const pokemonSearchInput = computed({
-    get: () => store.getters['pokemonSearch/input'],
-    set: (value) => {
-      store.commit('pokemonSearch/SET_INPUT', value)
-    }
-  })
-  const pokemonSearchList = computed({
-    get: () => store.getters['pokemonSearch/list'],
-    set: (value) => {
-      store.commit('pokemonSearch/SET_LIST', value)
-    }
-  })
+  // State
+  const {
+    input: pokemonSearchInput,
+    list: pokemonSearchList
+  } = storeToRefs(usePokemonSearchStore())
 
   return {
     pokemonData,

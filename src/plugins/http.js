@@ -1,4 +1,4 @@
-import store from '@/store'
+import { useAuthStore } from '@/stores/auth'
 
 const baseURL = import.meta.env.VITE_API_BASE_URL
 
@@ -22,7 +22,7 @@ const send = async (method, url, payload) => {
   if (payload !== undefined) headers['Content-Type'] = 'application/json'
 
   // If access token is exist, set authorization header before request is sent
-  const accessToken = store.getters['auth/accessToken']
+  const { accessToken } = useAuthStore()
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
 
   const response = await fetch(joinUrl(baseURL, url), {
@@ -40,18 +40,19 @@ const send = async (method, url, payload) => {
 }
 
 const request = async (method, url, payload) => {
+  const authStore = useAuthStore()
   let response = await send(method, url, payload)
 
-  if (response.status === 401 && store.getters['auth/isRetryToken']) {
-    store.commit('auth/SET_IS_RETRY_TOKEN', false)
+  if (response.status === 401 && authStore.isRetryToken) {
+    authStore.isRetryToken = false
 
     // Refresh access token, the retried request reads the new token from store
     let isRefreshed = false
     try {
-      await store.dispatch('auth/refreshToken')
+      await authStore.refreshAccessToken()
       isRefreshed = true
     } catch {
-      store.commit('auth/RESET')
+      authStore.reset()
     }
 
     if (isRefreshed) response = await send(method, url, payload)
