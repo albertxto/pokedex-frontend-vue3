@@ -5,5 +5,5 @@
     "lib": ["ESNext", "DOM"],
     "types": ["node", "nightwatch"]
   },
-  "include": ["tests/**/*.ts"]
+  "include": ["tests/e2e/**/*.ts"]
 }

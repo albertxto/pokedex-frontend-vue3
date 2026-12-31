@@ -2,8 +2,10 @@ import { neostandard, plugins } from 'neostandard'
 import pluginVue from 'eslint-plugin-vue'
 
 export default [
-  { ignores: ['dist', 'dev-dist', 'tests_output', 'public'] },
-  ...neostandard({ env: ['browser'], ts: true, files: ['**/*.vue'] }),
+  { ignores: ['coverage', 'dist', 'dev-dist', 'tests_output', 'public'] },
+  ...neostandard({
+    env: ['browser'], ts: true, files: ['**/*.vue'], filesTs: ['**/*.mts']
+  }),
   ...pluginVue.configs['flat/recommended'],
   {
     files: ['**/*.vue'],
@@ -15,6 +17,14 @@ export default [
     // TypeScript already reports undefined variables
     files: ['**/*.ts', '**/*.mts', '**/*.vue'],
     rules: { 'no-undef': 'off' }
+  },
+  {
+    // Tests define small stub components
+    files: ['tests/unit/**/*.ts'],
+    rules: {
+      'vue/one-component-per-file': 'off',
+      'vue/require-default-prop': 'off'
+    }
   },
   {
     rules: {

@@ -28,12 +28,11 @@ This project is developed using Vue 3 in Vite and uses Vue 3 `<script setup>` SF
 - Change password (must login first)
 - Admin can create, edit, delete users (must login first)
 - Progressive Web Apps (in progress)
+- Unit and component testing
 - E2E testing (in progress)
 
 ## To Do
 
-- [ ] Unit testing
-- [ ] Component testing
 - [ ] Pokemon moves
 - [ ] List of abilities
 - [ ] List of items

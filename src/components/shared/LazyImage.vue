@@ -13,14 +13,14 @@ onMounted(() => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const image = entry.target as HTMLImageElement
-        image.src = image.dataset.src ?? ''
+        image.src = image.dataset.src!
         image.classList.remove('lazy-image')
         imageObserver.unobserve(image)
       }
     })
   })
 
-  if (imageRef.value) imageObserver.observe(imageRef.value)
+  imageObserver.observe(imageRef.value!)
 })
 </script>
 

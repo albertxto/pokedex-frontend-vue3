@@ -7,7 +7,9 @@
     "preview": "vite preview",
     "test-e2e": "nightwatch tests/e2e",
     "type-check": "vue-tsc --build",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test-unit": "vitest run",
+    "test-coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
@@ -23,10 +25,13 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
     "chromedriver": "^159.0.4",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.14.0",
+    "jsdom": "^31.3.0",
     "neostandard": "^0.14.2",
     "nightwatch": "^3.16.0",
     "postcss": "^8.5.35",
@@ -36,6 +41,7 @@
     "vite": "^8.4.6",
     "vite-plugin-nightwatch": "^0.4.6",
     "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.5"
   }
